@@ -1,423 +1,347 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tech Store — Tech Prothoy-এর এআই রিসোর্স স্টোর</title>
-<meta name="description" content="Tech Store — Tech Prothoy-এর ফ্রি PDF গাইড, প্রিমিয়াম ইবুক, ফ্রি আর্টিকেল আর AI Automation সার্ভিস, সব এক জায়গায়।">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Tech Store — Ebooks, AI Prompt Packs, Templates & Digital Products | Tech Prothoy</title>
+<meta name="description" content="Tech Store by Tech Prothoy: practical Bangla and English ebooks, AI prompt packs, templates, content packs and designs for creators and freelancers. Secure checkout via Gumroad.">
+<meta name="keywords" content="Tech Store, Tech Prothoy, AI ebook, Bangla AI guide, AI prompt pack, freelancing templates, CapCut guide, digital products, Bangladesh">
+<meta name="author" content="Tech Prothoy">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tech-store-sigma-sooty.vercel.app/">
+<meta property="og:title" content="Tech Store — Ebooks, AI Prompt Packs, Templates & Digital Products | Tech Prothoy">
+<meta property="og:description" content="Tech Store by Tech Prothoy: practical Bangla and English ebooks, AI prompt packs, templates, content packs and designs for creators and freelancers. Secure checkout via Gumroad.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tech-store-sigma-sooty.vercel.app/">
+<meta property="og:site_name" content="Tech Store">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tech Store — Ebooks, AI Prompt Packs, Templates & Digital Products | Tech Prothoy">
+<meta name="twitter:description" content="Tech Store by Tech Prothoy: practical Bangla and English ebooks, AI prompt packs, templates, content packs and designs for creators and freelancers. Secure checkout via Gumroad.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"Tech Store","url":"https://tech-store-sigma-sooty.vercel.app/","brand":{"@type":"Brand","name":"Tech Prothoy"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 <style>
-  :root{
-    --navy:#011C51;
-    --navy-deep:#050E2E;
-    --ink:#101736;
-    --muted:#5A6285;
-    --bg:#EEF1FF;
-    --card:#FFFFFF;
-    --blue:#2E7CF6;
-    --sky:#38B6FF;
-    --violet:#7C5CFF;
-    --grad:linear-gradient(92deg,#38B6FF 0%,#2E7CF6 45%,#7C5CFF 100%);
-    --radius:22px;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;
-    background:
-      radial-gradient(720px 480px at 88% -60px, rgba(124,92,255,.20), transparent 62%),
-      radial-gradient(640px 460px at -120px 22%, rgba(56,182,255,.16), transparent 60%),
-      var(--bg);
-    color:var(--ink);
-    line-height:1.65;
-  }
-  .wrap{max-width:1140px;margin:0 auto;padding:0 22px;}
-  a{text-decoration:none;}
+:root{--bg:#fff;--tx:#11121A;--pu:#7957E8;--lp:#B9A6FF;--li:#C5F542;--dk:#171725;--mu:#6b6c80;--bd:#e7e5f3;--sh:0 18px 50px rgba(121,87,232,.18);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(255,255,255,.9);z-index:30}
+a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}.sec{padding-block:56px}
+h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.025em}h2{font-size:clamp(26px,4vw,40px);font-weight:800;margin-bottom:12px;text-transform:uppercase}
+.sub{color:var(--mu);margin:0 0 32px;max-width:560px}
+.g{background:linear-gradient(90deg,var(--pu),#c05cd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 26px;font-weight:700;font-size:14px;background:linear-gradient(135deg,var(--pu),#5b3fd0);color:#fff;box-shadow:0 8px 22px rgba(121,87,232,.35);transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.btn.o{background:#fff;border:1.5px solid var(--bd);color:var(--tx);box-shadow:none}.btn.sm{padding:9px 16px;font-size:13px}.btn.l{background:var(--li);color:#11121A;box-shadow:0 8px 22px rgba(155,227,31,.35)}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.nav{display:flex;align-items:center;gap:18px;height:68px}.logo{font-weight:800;letter-spacing:.08em;font-size:19px}.logo i{font-style:normal;color:var(--pu)}
+.menu{display:flex;gap:22px;margin:0 auto;font-size:14px;font-weight:600;color:var(--mu)}.menu a:hover,.menu a.on{color:var(--pu)}
+.ic{display:flex;gap:8px;align-items:center}.ib{position:relative;background:#fff;border:1px solid var(--bd);border-radius:50%;width:40px;height:40px;display:grid;place-items:center}.ib svg{width:18px;height:18px}.ham{display:none}
+.bd{position:absolute;top:-4px;right:-4px;background:var(--li);color:#11121A;font-size:11px;font-weight:800;border-radius:99px;min-width:18px;height:18px;display:none;place-items:center}
+.lab{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--pu);background:#f1ecff;padding:7px 14px;border-radius:99px;margin-bottom:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.dark{background:radial-gradient(circle at 80% 0,#3a2a8c,transparent 55%),var(--dk);color:#fff;border-radius:32px;padding:64px 32px;margin:0 20px}.dark h2{text-align:center}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1160px;margin:32px auto 0}.cols>div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:26px}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--li),#9be31f);color:#11121A;margin-bottom:16px}.ico svg{width:26px;height:26px}
+.cols h3{font-size:15px;letter-spacing:.07em;margin-bottom:8px}.cols p{margin:0;color:#b6b7c9;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.cg{grid-template-columns:repeat(3,1fr)}
+.cat{position:relative;overflow:hidden;border-radius:26px;padding:26px;min-height:270px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;transition:.3s;isolation:isolate}.cat:hover{transform:translateY(-8px);box-shadow:var(--sh)}
+.cat .ar{position:absolute;right:-6%;top:-2%;width:80%;z-index:-1;transition:.4s}.cat:hover .ar{transform:scale(1.08) rotate(-2deg)}.cat .ar svg{width:100%;display:block}
+.cat::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,5,40,.6),transparent 62%)}
+.cat .n{position:absolute;left:26px;top:22px;font-size:12px;font-weight:800;letter-spacing:.14em;background:rgba(255,255,255,.2);padding:5px 11px;border-radius:99px}
+.cat h3{font-size:23px;margin:0 0 2px}.cat small{opacity:.8;font-size:13px}.cat p{margin:8px 0 12px;font-size:13px;opacity:.92}.cat b{font-size:13px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}.card:hover{box-shadow:var(--sh);transform:translateY(-5px)}
+.cv{display:block;position:relative;aspect-ratio:4/3;overflow:hidden}.cv svg{width:100%;height:100%;display:block;transition:.4s}.card:hover .cv svg{transform:scale(1.05)}
+.dc{position:absolute;top:12px;right:12px;background:var(--li);color:#11121A;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px}
+.cb{padding:18px;display:flex;flex-direction:column;gap:7px;flex:1}.cb small{color:var(--pu);font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.cb h3{font-size:17px}.cb p{margin:0;color:var(--mu);font-size:13px;flex:1}
+.pr{font-weight:800;font-size:20px;display:flex;align-items:baseline;gap:8px}.pr s{color:var(--mu);font-weight:500;font-size:13px}.act{display:flex;gap:8px;margin-top:6px}
+.ban{border-radius:28px;padding:56px 36px;color:#fff;margin-top:28px;position:relative;overflow:hidden;isolation:isolate}.ban h1{font-size:clamp(30px,5vw,50px)}.ban p{max-width:480px;opacity:.92}.ban .ar{position:absolute;right:-4%;top:-10%;width:52%;z-index:-1}.ban .ar svg{width:100%}
+.fil{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+.q{width:100%;max-width:420px;padding:13px 18px;border:1.5px solid var(--bd);border-radius:99px;margin-bottom:16px;outline:0}.q:focus{border-color:var(--pu)}
+.pd{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding-top:32px}.pd h1{font-size:clamp(28px,4vw,44px);margin:6px 0 14px}.pd .pr{font-size:32px;margin:18px 0}
+.ci{display:flex;gap:16px;align-items:center;border:1px solid var(--bd);border-radius:18px;padding:12px;margin-bottom:12px}.ci div{flex:1}.ci h3{font-size:16px}.rm{background:none;border:0;color:var(--mu);text-decoration:underline}
+.empty{color:var(--mu);padding:30px 0}
+footer{background:var(--dk);color:#c9cadb;padding:60px 0 24px;margin-top:72px}.fc{display:grid;gap:28px}.fc a{display:block;font-size:14px;padding:3px 0}.fc a:hover{color:var(--li)}.cp{border-top:1px solid #2d2d45;margin-top:32px;padding-top:18px;font-size:13px}
+@media(max-width:980px){.menu{display:none}.ham{display:grid}.menu.o{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:#fff;padding:16px 20px;gap:14px;border-bottom:1px solid var(--bd)}.pd{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:repeat(2,1fr)}.cg{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.sec{padding-block:48px}.cg,.cols{grid-template-columns:1fr}.grid{gap:12px}.dark{margin:0 10px;padding:44px 16px}.fc{grid-template-columns:1fr}.cb{padding:12px}.ban .ar{opacity:.35}}
 
-  /* ---------- Top nav ---------- */
-  nav{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:20px 0 6px;
-  }
-  .logo{
-    font-family:"Inter",sans-serif;font-weight:900;font-size:21px;
-    letter-spacing:.14em;color:var(--navy);
-  }
-  .logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .nav-links{display:flex;gap:30px;font-weight:600;font-size:15.5px;}
-  .nav-links a{color:var(--ink);}
-  .nav-links a:hover{color:var(--blue);}
-  .shop-btn{
-    display:inline-flex;align-items:center;gap:9px;
-    background:#fff;color:var(--navy);font-weight:700;font-size:15px;
-    padding:9px 10px 9px 20px;border-radius:999px;
-    box-shadow:0 8px 22px rgba(1,28,81,.12);
-  }
-  .shop-btn .dot{
-    width:28px;height:28px;border-radius:50%;background:var(--grad);
-    color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;
-  }
+.smp{position:absolute;left:12px;top:12px;background:rgba(17,18,26,.75);color:#fff;font-size:10px;font-weight:800;letter-spacing:.1em;padding:3px 8px;border-radius:99px}
 
-  /* ---------- Hero ---------- */
-  .hero{
-    display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;
-    padding:52px 0 58px;
-  }
-  .eyebrow{
-    font-family:"Inter",sans-serif;font-size:12.5px;font-weight:800;
-    letter-spacing:.22em;color:var(--blue);text-transform:uppercase;margin-bottom:16px;
-  }
-  .hero h1{
-    font-size:clamp(40px,6vw,64px);line-height:1.18;font-weight:700;color:var(--navy);
-    letter-spacing:-.01em;
-  }
-  .hero h1 .accent{
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .hero p{margin:20px 0 30px;font-size:18px;color:var(--muted);max-width:480px;}
-  .hero-cta{
-    display:inline-flex;align-items:center;gap:12px;
-    background:var(--navy);color:#fff;font-weight:700;font-size:16.5px;
-    padding:10px 12px 10px 26px;border-radius:999px;
-    box-shadow:0 14px 30px rgba(1,28,81,.28);
-  }
-  .hero-cta .arr{
-    width:34px;height:34px;border-radius:50%;background:var(--grad);
-    display:flex;align-items:center;justify-content:center;font-size:17px;
-  }
-  .hero-visual{position:relative;display:flex;justify-content:center;}
-  .hero-visual::before{
-    content:"";position:absolute;inset:6% -4%;
-    background:radial-gradient(closest-side, rgba(124,92,255,.35), rgba(56,182,255,.12) 60%, transparent 75%);
-    filter:blur(6px);
-  }
-  .hero-visual img{
-    position:relative;width:min(300px,80%);border-radius:16px;
-    box-shadow:0 34px 60px rgba(1,28,81,.35);
-    transform:rotate(2.5deg);
-  }
+.note{background:#f1ecff;border:1px dashed var(--lp);color:#4a2fb8;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:600;margin-bottom:24px}
+.sech .sub{margin:0}.sech>a{font-weight:800;color:var(--pu);font-size:14px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.tools .q{margin:0;flex:1;min-width:200px}.tools select{padding:12px 16px;border:1.5px solid var(--bd);border-radius:99px;background:#fff;color:var(--tx)}
+.fil button{padding:9px 16px;border:1.5px solid var(--bd);border-radius:99px;font-size:13px;font-weight:700;background:#fff;color:var(--tx)}.fil button.on{background:var(--dk);color:#fff;border-color:var(--dk)}
+.tile{border-radius:26px;padding:28px;color:#fff;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;transition:.3s}.tile:hover{transform:translateY(-6px);box-shadow:var(--sh)}.tile h3{font-size:22px}.tile p{margin:6px 0 10px;font-size:13px;opacity:.9}
+.faq details{border:1px solid var(--bd);border-radius:18px;padding:16px 20px;margin-bottom:10px}.faq summary{font-weight:700;cursor:pointer}.faq p{color:var(--mu);margin:10px 0 0}
+.th{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.th svg{display:block;width:100%}.pd{align-items:start}
+ul.ck{padding:0;list-style:none;margin:10px 0 18px}ul.ck li::before{content:"✓";color:var(--pu);font-weight:800;margin-right:8px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.meta div{background:#f6f4ff;border-radius:14px;padding:10px 14px;font-size:12px;color:var(--mu)}.meta b{display:block;color:var(--tx);font-size:14px}
+.fm input{width:100%;padding:13px 16px;border:1.5px solid var(--bd);border-radius:14px;margin-bottom:12px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+@media(max-width:980px){.hd .shop{display:none}}
+@media(max-width:560px){.cg{grid-template-columns:1fr!important}}
 
-  /* ---------- Feature strip ---------- */
-  .features{
-    background:linear-gradient(120deg,var(--navy-deep),var(--navy) 55%,#0A2A6B);
-    border-radius:26px;color:#DCE7FF;
-    padding:36px 40px;
-    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
-    box-shadow:0 24px 48px rgba(1,28,81,.25);
-  }
-  .feature{padding:2px 26px;border-left:1px solid rgba(255,255,255,.13);}
-  .feature:first-child{border-left:none;padding-left:0;}
-  .feature svg{width:30px;height:30px;stroke:var(--sky);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px;}
-  .feature h3{font-size:17.5px;color:#fff;font-weight:700;margin-bottom:5px;}
-  .feature p{font-size:14.5px;color:#A9BCE8;line-height:1.55;}
+:focus-visible{outline:3px solid var(--pu);outline-offset:3px}main:focus{outline:0}
+.skip{position:absolute;left:12px;top:-80px;z-index:50;background:var(--dk);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700}.skip:focus{top:12px}
+.btn,.fil button,.tools select,.q,.fm input,.pf input,.rm{min-height:44px}.btn.sm{padding:10px 16px}
+.ib{width:44px;height:44px}.logo,.menu a,.fc a,.faq summary{min-height:44px;display:flex;align-items:center}.logo{display:inline-flex}.menu a{display:inline-flex}
+.rm{padding:0 10px}.lab,.cb small{color:#5b3fd0}
+h1.t{font-size:clamp(26px,4vw,40px);font-weight:800;text-transform:uppercase;margin-bottom:12px}
+.card{position:relative;border-color:#ece9f8;box-shadow:0 1px 2px rgba(17,18,26,.04),0 10px 30px rgba(60,40,140,.07)}
+.cb{padding:18px 18px 20px;gap:8px}.cb small{background:#f1ecff;align-self:flex-start;padding:4px 10px;border-radius:99px;letter-spacing:.08em}
+.cb h3{font-size:18px;font-weight:800;line-height:1.2}.cb h3 a:hover{color:var(--pu)}
+.cb p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none;min-height:40px}
+.pr{font-size:22px;letter-spacing:-.01em}.cv .dc{top:auto;bottom:12px;right:auto;left:12px}
+.wl{position:absolute;right:8px;top:8px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.94);display:grid;place-items:center;box-shadow:0 4px 14px rgba(10,5,40,.2)}
+.wl svg{width:20px;height:20px;fill:none;stroke:#11121A;stroke-width:2}.wl[aria-pressed=true] svg{fill:#e5336d;stroke:#e5336d}
+.gal{display:grid;gap:10px}.th button{padding:0;border:2px solid transparent;border-radius:14px;overflow:hidden;background:none;display:block;min-height:44px}.th button[aria-pressed=true]{border-color:var(--pu)}
+.pdx{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;padding-top:48px}.pdx h2{font-size:22px;text-transform:none}.pdx h3{font-size:16px;margin:18px 0 6px}.pdx p{margin:0;color:var(--mu)}
+.spec{width:100%;border-collapse:collapse;font-size:14px}.spec th,.spec td{padding:12px 0;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}.spec th{color:var(--mu);font-weight:600;width:38%}
+.pf{align-items:center}.pf input{width:110px;padding:0 16px;border:1.5px solid var(--bd);border-radius:99px;background:#fff}.rc{color:var(--mu);font-size:14px;margin:0 0 16px}.rv{margin-top:48px}
+@media(max-width:980px){.pdx{grid-template-columns:1fr}}
+@media(max-width:560px){.pf input{width:calc(50% - 14px)}}
 
-  /* ---------- Sections ---------- */
-  section{padding:62px 0 6px;}
-  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:26px;}
-  .sec-head h2{font-size:29px;color:var(--navy);font-weight:700;}
-  .sec-head .rule{width:52px;height:4px;border-radius:4px;background:var(--grad);margin-top:8px;}
-  .sec-head p{color:var(--muted);font-size:15.5px;}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.perr{color:#b4233c;font-weight:600;font-size:14px;margin:0 0 12px}.cpn{font-size:12px;color:var(--mu);margin:0 0 14px}.cl{margin-left:8px}
+@media(max-width:560px){.nav{gap:6px}.ic{gap:4px;margin-left:auto}.logo{font-size:16px;letter-spacing:.05em}}
 
-  /* ---------- Product grid ---------- */
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
-  .card{
-    background:var(--card);border-radius:var(--radius);overflow:hidden;
-    box-shadow:0 10px 26px rgba(1,28,81,.08);
-    display:flex;flex-direction:column;
-    transition:transform .18s ease, box-shadow .18s ease;
-  }
-  .card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(1,28,81,.14);}
-  .card .visual{
-    height:190px;display:flex;align-items:center;justify-content:center;position:relative;
-    background:linear-gradient(140deg,#E7EDFF,#DCE9FF);
-  }
-  .card .visual img{height:100%;width:100%;object-fit:cover;}
-  .card .visual .big{
-    font-family:"Inter",sans-serif;font-weight:900;font-size:30px;color:var(--navy);
-    letter-spacing:.02em;text-align:center;padding:0 14px;line-height:1.25;
-  }
-  .card .visual .big small{display:block;font-family:"Hind Siliguri",sans-serif;font-weight:600;font-size:15px;color:var(--blue);margin-top:6px;letter-spacing:0;}
-  .badge{
-    position:absolute;top:12px;left:12px;z-index:2;
-    font-size:12.5px;font-weight:700;color:#fff;background:var(--grad);
-    padding:3px 12px;border-radius:999px;
-  }
-  .badge.free{background:linear-gradient(92deg,#0E9F6E,#14B8A6);}
-  .badge.service{background:linear-gradient(92deg,#F59E0B,#F97316);}
-  .card .body{padding:18px 18px 16px;display:flex;flex-direction:column;flex:1;}
-  .card h3{font-size:18.5px;color:var(--navy);font-weight:700;line-height:1.4;}
-  .card p{font-size:14.5px;color:var(--muted);margin-top:6px;flex:1;}
-  .card .buy{display:flex;align-items:center;justify-content:space-between;margin-top:16px;}
-  .price{font-family:"Inter",sans-serif;font-weight:800;font-size:19px;color:var(--navy);}
-  .price small{font-family:"Hind Siliguri",sans-serif;font-weight:600;font-size:13.5px;color:var(--muted);}
-  .arrow-btn{
-    width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;
-    display:flex;align-items:center;justify-content:center;font-size:19px;flex:none;
-    transition:background .15s ease;
-  }
-  .card:hover .arrow-btn{background:var(--blue);}
+/* ===== Hero (single source of truth) ===== */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;padding:32px 20px 20px}
+.hero .lab{margin-bottom:16px}
+.hero h1{font-weight:800;line-height:1.1;letter-spacing:-.03em;text-transform:none}
+.hero h1 span{display:block}.hero h1 .g{width:fit-content}
+.hero p{color:var(--mu);font-size:17px;line-height:1.6;max-width:430px;margin:16px 0 0}
+.stage{position:relative;aspect-ratio:600/330;border-radius:28px;overflow:hidden;border:1px solid rgba(121,87,232,.14);background:radial-gradient(circle at 80% 8%,rgba(255,255,255,.8),transparent 46%),radial-gradient(circle at 8% 100%,rgba(121,87,232,.32),transparent 56%),linear-gradient(145deg,#f3eeff,#d8cbff 52%,#ae97f6);box-shadow:0 18px 44px rgba(121,87,232,.18)}
+.stage::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(91,63,208,.15) 1px,transparent 1px);background-size:20px 20px}
+.stage .hv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.hg{animation:hg 7s ease-in-out infinite}@keyframes hg{50%{transform:translateY(-5px)}}
+#featured{padding-top:12px}
+.sech{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center;margin-bottom:22px}
+.sech>div{display:contents}
+.sech h2{grid-area:1/1;font-size:clamp(22px,2.2vw,30px);text-transform:none;letter-spacing:-.02em;margin:0}
+.sech>a{grid-area:1/2;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.sech .sub{grid-area:2/1/3/3;margin:-4px 0 0}
+@media(max-width:980px){.hero{grid-template-columns:1fr;gap:0;padding:28px 20px 8px}.hero p{max-width:480px}.stage{aspect-ratio:16/6.4;max-height:300px;margin-top:24px;border-radius:24px}}
+@media(max-width:560px){.hero{padding:16px 20px 0}.hero .lab{font-size:11px;margin-bottom:12px}.hero h1{line-height:1.14}.hero p{font-size:15px;margin-top:10px;max-width:32ch}.stage{aspect-ratio:600/330;margin-top:18px;border-radius:20px}#featured{padding-top:20px}.sech{margin-bottom:14px}.sech h2{font-size:22px}#featured .sub{display:none}}
+.smpn{margin:0 0 6px;font-size:12px;line-height:1.3;color:var(--mu);font-weight:500}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* ===== Phase 2 final additions ===== */
+.cb h3 a{display:inline-block;padding:3px 0}.act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:4px}.act .btn{justify-content:center;min-width:0;padding:10px 8px;text-align:center;line-height:1.15}.act .lnk{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:44px;font-size:13px;font-weight:700;color:#5b3fd0}.act .lnk:hover{text-decoration:underline}
+.pr s{color:var(--mu)}.sv{margin:-8px 0 12px;font-size:13px;color:#2f6b00;font-weight:600}
+.big{position:relative;aspect-ratio:4/3;border-radius:28px;overflow:hidden;box-shadow:var(--sh);background:#f6f4ff}.big svg,.big img{display:block;width:100%;height:100%;object-fit:cover}.big.sm{border-radius:18px;box-shadow:none;border:1px solid var(--bd)}
+.mkp{height:100%;padding:46px 24px 14px;overflow:auto;background:linear-gradient(145deg,#f6f4ff,#fff)}.mkp h3{font-size:18px;margin-bottom:10px}.mkp dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14px}.mkp dt{color:var(--mu)}.mkp dd{margin:0;font-weight:600}.mkp .ck li{padding:12px 14px;margin-bottom:8px;background:#fff;border:1px solid var(--bd);border-radius:12px;font-weight:600}.mkp dl{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:14px}.big.sm .mkp .ck li{padding:6px 8px}.mkn{font-size:11px;color:var(--mu);margin:10px 0 0}.big.sm .mkp{padding:42px 14px 10px;font-size:12px}.big.sm .mkp h3{font-size:14px}
+.gc{margin:2px 0 0;font-size:13px;color:var(--mu);font-weight:600}.th button{aspect-ratio:4/3;min-height:44px}.th svg{height:100%;object-fit:cover}.tt{display:grid;place-items:center;height:100%;background:linear-gradient(145deg,#f1ecff,#e3dbff);color:#4a2fb8;font-size:12px;font-weight:700;text-align:center;padding:4px}
+.pv{display:block;padding-top:48px}.pv h2{font-size:22px;text-transform:none}.pvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.pvg figure{margin:0}.pvg figcaption{font-size:13px;font-weight:600;color:var(--mu);margin-top:6px}
+.tbd{color:var(--mu);font-style:italic}.demo{display:inline-block;vertical-align:middle;background:#fff3cd;color:#6b4e00;border:1px solid #f0d78a;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.08em;padding:3px 10px;text-transform:none}
+.cth{width:112px;flex:none;aspect-ratio:4/3;border-radius:12px;overflow:hidden}.cth svg{width:100%;height:100%;display:block}.ci{flex-wrap:wrap}.cinfo{flex:1;min-width:140px}.cinfo small{color:var(--mu)}.ci h3 a:hover{color:var(--pu)}
+.lbl{display:block;font-weight:600;font-size:13px;margin:0 0 6px}.box{border:1.5px dashed var(--bd);border-radius:18px;padding:28px;text-align:center}
+.fil a{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border:1.5px solid var(--bd);border-radius:99px;font-size:13px;font-weight:700;background:#fff}.fil a.on{background:var(--dk);color:#fff;border-color:var(--dk)}
+.fc{grid-template-columns:1.4fr 1fr 1fr 1fr}.fc .fh{color:#fff;font-size:16px;font-weight:700;text-transform:none;letter-spacing:0;margin:0 0 12px}
+.hc{container-type:inline-size}.hero h1{font-size:clamp(24px,8.4cqw,52px)}.hero h1 span{white-space:nowrap}
+@media(max-width:980px){.fc{grid-template-columns:1fr 1fr}.hero h1{font-size:clamp(24px,8.4cqw,46px)}}
+@media(max-width:560px){.act .btn{padding:8px 4px;font-size:12px}.fc{grid-template-columns:1fr}.ci b{margin-left:auto}.cth{width:96px}.pvg{grid-template-columns:1fr}.mkp{padding:44px 16px 12px}}
 
-  /* ---------- Stats bar ---------- */
-  .stats{
-    margin-top:64px;border-radius:20px;
-    background:linear-gradient(92deg,#2E7CF6,#7C5CFF);
-    color:#fff;display:grid;grid-template-columns:repeat(3,1fr);
-    padding:26px 10px;box-shadow:0 18px 38px rgba(80,80,220,.30);
-  }
-  .stat{text-align:center;padding:4px 12px;border-left:1px solid rgba(255,255,255,.25);}
-  .stat:first-child{border-left:none;}
-  .stat .num{font-size:34px;font-weight:700;line-height:1.15;}
-  .stat .lbl{font-size:15px;color:#DDE6FF;}
-
-  /* ---------- Steps ---------- */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-  .step{background:#fff;border-radius:var(--radius);padding:28px 26px;box-shadow:0 10px 26px rgba(1,28,81,.07);}
-  .step .no{
-    font-family:"Inter",sans-serif;font-weight:900;font-size:15px;color:#fff;
-    width:40px;height:40px;border-radius:50%;background:var(--grad);
-    display:flex;align-items:center;justify-content:center;margin-bottom:14px;
-  }
-  .step h3{font-size:18.5px;color:var(--navy);margin-bottom:6px;}
-  .step p{font-size:15px;color:var(--muted);}
-
-  /* ---------- CTA / Support panel ---------- */
-  .cta{
-    margin:64px 0 0;border-radius:26px;position:relative;overflow:hidden;
-    background:linear-gradient(120deg,var(--navy-deep),var(--navy) 60%,#12307E);
-    color:#DCE7FF;padding:46px 44px;
-    display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;
-  }
-  .cta::after{
-    content:"";position:absolute;inset:0;border-radius:26px;pointer-events:none;
-    box-shadow:inset 0 0 0 1.5px rgba(56,182,255,.45);
-  }
-  .cta h2{font-size:28px;color:#fff;margin-bottom:8px;}
-  .cta p{max-width:560px;font-size:16px;color:#A9BCE8;}
-  .cta-btn{
-    display:inline-flex;align-items:center;gap:12px;flex:none;
-    background:var(--grad);color:#fff;font-weight:700;font-size:16.5px;
-    padding:11px 13px 11px 26px;border-radius:999px;
-    box-shadow:0 14px 30px rgba(56,140,255,.35);
-  }
-  .cta-btn .arr{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:16px;}
-
-  footer{
-    text-align:center;color:var(--muted);font-size:14.5px;
-    padding:38px 0 34px;
-  }
-  footer .lat{font-family:"Inter",sans-serif;}
-
-  @media (max-width:960px){
-    .features{grid-template-columns:repeat(2,1fr);gap:26px 0;}
-    .feature:nth-child(3){border-left:none;padding-left:0;}
-    .grid{grid-template-columns:repeat(2,1fr);}
-    .hero{grid-template-columns:1fr;text-align:left;}
-    .hero-visual{order:-1;}
-    .hero-visual img{width:min(230px,70%);}
-  }
-  @media (max-width:600px){
-    .nav-links{display:none;}
-    .grid{grid-template-columns:1fr;}
-    .steps{grid-template-columns:1fr;}
-    .stats{grid-template-columns:1fr;gap:14px;}
-    .stat{border-left:none;}
-    .features{grid-template-columns:1fr;padding:30px 26px;}
-    .feature{border-left:none;padding:10px 0;border-top:1px solid rgba(255,255,255,.13);}
-    .feature:first-child{border-top:none;}
-    .cta{padding:36px 26px;}
-  }
-</style>
-</head>
-<body>
-<div class="wrap">
-
-  <!-- Top nav -->
-  <nav>
-    <div class="logo">TECH <span>STORE</span></div>
-    <div class="nav-links">
-      <a href="#products">রিসোর্স</a>
-      <a href="#how">কীভাবে কাজ করে</a>
-      <a href="#support">সাপোর্ট</a>
-    </div>
-    <a class="shop-btn" href="#products">শপ করুন <span class="dot">→</span></a>
-  </nav>
-
-  <!-- Hero -->
-  <header class="hero">
-    <div>
-      <div class="eyebrow">⚡ Tech Prothoy-এর অফিসিয়াল স্টোর</div>
-      <h1>সব এআই রিসোর্স<br><span class="accent">এক জায়গায়</span></h1>
-      <p>ফ্রি PDF গাইড, প্রিমিয়াম ইবুক, কাজের আর্টিকেল আর অটোমেশন সার্ভিস — এআই শেখা আর কাজে লাগানোর যা যা লাগবে, Tech Prothoy সাজিয়ে রেখেছে এখানেই।</p>
-      <a class="hero-cta" href="#products">রিসোর্স দেখুন <span class="arr">→</span></a>
-    </div>
-    <div class="hero-visual">
-      <img src="ai_video_mastery_cover.png" alt="AI Video Mastery ইবুকের কভার">
-    </div>
-  </header>
-
-  <!-- Feature strip -->
-  <div class="features">
-    <div class="feature">
-      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
-      <h3>ফ্রি PDF গাইড</h3>
-      <p>WhatsApp চ্যানেলে নিয়মিত ফ্রি গাইড — অ্যাকাউন্ট বা পেমেন্ট ছাড়াই।</p>
-    </div>
-    <div class="feature">
-      <svg viewBox="0 0 24 24"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="M9 11.5l2 2 4-4.5"/></svg>
-      <h3>নিরাপদ পেমেন্ট</h3>
-      <p>প্রিমিয়াম ইবুকের পেমেন্ট ও ডেলিভারি Gumroad দিয়ে — ঝামেলাহীন।</p>
-    </div>
-    <div class="feature">
-      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      <h3>ফ্রি আর্টিকেল</h3>
-      <p>AI Tools Hub-এ ধাপে ধাপে লেখা ফ্রি আর্টিকেল — যখন খুশি পড়ুন।</p>
-    </div>
-    <div class="feature">
-      <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
-      <h3>সরাসরি সাপোর্ট</h3>
-      <p>যেকোনো সমস্যায় Facebook Page-এ মেসেজ করলেই সাহায্য পাবেন।</p>
-    </div>
-  </div>
-
-  <!-- Products -->
-  <section id="products">
-    <div class="sec-head">
-      <div>
-        <h2>রিসোর্সসমূহ</h2>
-        <div class="rule"></div>
-      </div>
-      <p>ফ্রি আর প্রিমিয়াম — বেছে নিন আপনারটা</p>
-    </div>
-    <div class="grid">
-
-      <article class="card">
-        <div class="visual">
-          <span class="badge">প্রিমিয়াম ইবুক</span>
-          <img src="ai_video_mastery_cover.png" alt="AI Video Mastery ইবুকের কভার">
-        </div>
-        <div class="body">
-          <h3>AI Video Mastery</h3>
-          <p>AI টুল দিয়ে ভাইরাল রিলস ও শর্টস বানানোর সম্পূর্ণ গাইড — ৬৯ পৃষ্ঠা, ১০টি অধ্যায়, কপি-রেডি প্রম্পট আর ৭ দিনের অ্যাকশন প্ল্যান।</p>
-          <div class="buy">
-            <div class="price">$19.99</div>
-            <a class="arrow-btn" href="https://prothoy.gumroad.com" target="_blank" rel="noopener" aria-label="AI Video Mastery কিনুন">→</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="visual">
-          <span class="badge">প্রিমিয়াম বান্ডল</span>
-          <div class="big">AI-Powered<br>Business<small>Premium Bundle</small></div>
-        </div>
-        <div class="body">
-          <h3>AI-Powered Business — Premium Bundle</h3>
-          <p>AI দিয়ে ব্যবসা গড়ার প্রিমিয়াম বইয়ের বান্ডল — ধারণা থেকে বাস্তব প্রয়োগ পর্যন্ত একসাথে।</p>
-          <div class="buy">
-            <div class="price">$29.99</div>
-            <a class="arrow-btn" href="https://prothoy.gumroad.com/l/jvhzzad" target="_blank" rel="noopener" aria-label="Premium Bundle কিনুন">→</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="visual">
-          <span class="badge free">ফ্রি</span>
-          <div class="big">PDF<small>ফ্রি গাইড সংগ্রহ</small></div>
-        </div>
-        <div class="body">
-          <h3>ফ্রি PDF গাইড</h3>
-          <p>ভিডিওতে বলা সব ফ্রি PDF গাইড পাবেন আমাদের WhatsApp চ্যানেলে — জয়েন করলেই ডাউনলোড করতে পারবেন।</p>
-          <div class="buy">
-            <div class="price">ফ্রি</div>
-            <a class="arrow-btn" href="https://whatsapp.com/channel/0029VbEbYSH4Spk9FcXSzw25" target="_blank" rel="noopener" aria-label="WhatsApp চ্যানেলে জয়েন করুন">→</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="visual">
-          <span class="badge free">ফ্রি</span>
-          <div class="big">AI Tools<small>আর্টিকেল হাব</small></div>
-        </div>
-        <div class="body">
-          <h3>AI Tools আর্টিকেল</h3>
-          <p>নতুনদের জন্য সহজ ভাষায় লেখা ফ্রি আর্টিকেল — কোন টুল কী কাজে লাগে, ধাপে ধাপে জানুন।</p>
-          <div class="buy">
-            <div class="price">ফ্রি</div>
-            <a class="arrow-btn" href="https://ai-tools-hub-ashen.vercel.app" target="_blank" rel="noopener" aria-label="ফ্রি আর্টিকেল পড়ুন">→</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="visual">
-          <span class="badge service">সার্ভিস</span>
-          <div class="big">AI Auto<small>Page Automation</small></div>
-        </div>
-        <div class="body">
-          <h3>AI Automation Setup</h3>
-          <p>আপনার Facebook Page-এর জন্য AI অটো-রিপ্লাই আর কমেন্ট অটোমেশন সেটআপ — Grafexo-এর সার্ভিস।</p>
-          <div class="buy">
-            <div class="price">৳২,৫০০ <small>থেকে</small></div>
-            <a class="arrow-btn" href="https://www.facebook.com/TechProthoy" target="_blank" rel="noopener" aria-label="Automation সার্ভিসের জন্য মেসেজ করুন">→</a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-
-    <!-- Stats bar -->
-    <div class="stats">
-      <div class="stat"><div class="num">৩</div><div class="lbl">প্রকাশিত রিসোর্স</div></div>
-      <div class="stat"><div class="num">৫</div><div class="lbl">ফ্রি আর্টিকেল</div></div>
-      <div class="stat"><div class="num">২</div><div class="lbl">প্রিমিয়াম ইবুক</div></div>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section id="how">
-    <div class="sec-head">
-      <div>
-        <h2>কীভাবে কাজ করে</h2>
-        <div class="rule"></div>
-      </div>
-      <p>মাত্র ৩টি সহজ ধাপ</p>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="no">1</div>
-        <h3>ফ্রি রিসোর্স নিন</h3>
-        <p>ফ্রি PDF গাইড আর আর্টিকেল দিয়ে শুরু করুন — কোনো অ্যাকাউন্ট বা পেমেন্ট লাগবে না।</p>
-      </div>
-      <div class="step">
-        <div class="no">2</div>
-        <h3>প্রিমিয়াম বই কিনুন</h3>
-        <p>আরও গভীরে শিখতে চাইলে Gumroad থেকে প্রিমিয়াম ইবুক কিনুন — পেমেন্টের পরপরই ডাউনলোড।</p>
-      </div>
-      <div class="step">
-        <div class="no">3</div>
-        <h3>সমস্যা হলে মেসেজ করুন</h3>
-        <p>ডাউনলোড বা যেকোনো সমস্যায় Facebook Page-এ মেসেজ করুন — সাহায্য করা হবে।</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Support / closing CTA -->
-  <div class="cta" id="support">
-    <div>
-      <h2>সাপোর্ট করুন</h2>
-      <p>ফ্রি গাইড আর আর্টিকেল বানানো চালিয়ে যেতে চাইলে ইচ্ছা হলে bKash বা Nagad-এ সাপোর্ট করতে পারেন। সাপোর্ট করতে Facebook Page-এ মেসেজ করুন — সেখানেই বিস্তারিত জানিয়ে দেওয়া হবে।</p>
-    </div>
-    <a class="cta-btn" href="https://www.facebook.com/TechProthoy" target="_blank" rel="noopener">Page-এ মেসেজ করুন <span class="arr">→</span></a>
-  </div>
-
-  <footer>
-    © 2026 <span class="lat">Tech Prothoy</span> — সর্বস্বত্ব সংরক্ষিত।
-  </footer>
-
-</div>
-</body>
-</html>
+/* ===== Phase 3: premium marketplace theme ===== */
+.nav{height:auto;min-height:56px;flex-wrap:wrap;gap:8px 10px;padding-block:6px}.ham{order:1}.logo{order:2}.ac{order:3;display:none}.ic{order:4;margin-left:auto}.sf{order:5;flex:1 0 100%;position:relative}
+.sf input{width:100%;height:44px;padding:0 52px 0 18px;border:1.5px solid var(--bd);border-radius:99px;background:#f6f4ff;outline:0}.sf input:focus{border-color:var(--pu);background:#fff}
+.sb{position:absolute;right:4px;top:4px;width:36px;height:36px;border-radius:50%;border:0;background:var(--pu);color:#fff;display:grid;place-items:center}.sb svg{width:18px;height:18px}
+.sg{position:absolute;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh);z-index:40}.sg[hidden]{display:none}
+.sg a,.sg .sa{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;padding:6px 12px;border:0;background:none;border-radius:12px;font-size:14px;font-weight:600;text-align:left}.sg a:hover,.sg .sa:hover{background:#f1ecff}.sg small{margin-left:auto;color:var(--mu);font-weight:500;white-space:nowrap}.sg .sa{color:var(--pu);font-weight:800}
+.acc{gap:8px}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--bd);box-shadow:var(--sh);max-height:calc(100vh - 130px);overflow:auto}.mega[hidden]{display:none}
+.mg{display:grid;grid-template-columns:3fr 1.1fr;gap:20px;padding-block:18px}.mcs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.mc{display:flex;gap:12px;align-items:center;min-height:56px;padding:8px;border-radius:14px}.mc:hover,.mx a:hover{background:#f1ecff}.mi{width:40px;height:40px;border-radius:12px;flex:none}.mc b,.mx b{display:block;font-size:14px}.mc small{color:var(--mu);font-size:12px}
+.mx{display:flex;flex-direction:column}.mx b{margin:8px 8px 2px}.mx a{min-height:44px;display:flex;align-items:center;padding:0 8px;border-radius:12px;font-size:14px;font-weight:600}
+.pm{padding-top:20px}.sl{position:relative}.tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:28px;scroll-behavior:smooth}.tr::-webkit-scrollbar{display:none}
+.sd{flex:0 0 100%;scroll-snap-align:start;position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:16px;min-height:290px;padding:36px 48px;color:#fff;overflow:hidden}.sd.lm{color:#11121A}
+.sd h3{font-size:clamp(26px,3.6vw,42px);margin-bottom:8px}.sd p{margin:0 0 20px;max-width:420px}.sd .ar svg{display:block;width:100%;max-height:240px}
+.sc{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:10px}.dt{width:28px;height:44px;background:none;border:0;display:grid;place-items:center;padding:0}.dt::after{content:"";width:10px;height:10px;border-radius:99px;background:#d9d3f5;transition:.2s}.dt[aria-current=true]::after{width:24px;background:var(--pu)}.sc .ib{font-size:20px}
+.pcs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}.pc{position:relative;overflow:hidden;border-radius:22px;padding:18px;min-height:150px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}.pc h3{font-size:16px}.pc p{margin:4px 0 0;font-size:12px;opacity:.92}.pc .ar{position:absolute;right:-4%;top:-14%;width:50%;z-index:-1;opacity:.85}.pc h3,.pc p{max-width:75%}.pc .ar svg{width:100%;display:block}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rw{display:grid;grid-template-columns:132px minmax(0,1fr);gap:8px 14px;padding:12px;border:1px solid #ece9f8;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(17,18,26,.04),0 10px 30px rgba(60,40,140,.07)}
+.rw .cv{aspect-ratio:1/1;border-radius:14px;align-self:start}.rb{min-width:0;display:flex;flex-direction:column;gap:4px}.rb small{color:#5b3fd0;font-weight:800;font-size:11px}.rb h3{font-size:16px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.rb h3 a{display:inline}.rb p{margin:0;color:var(--mu);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.rb .pr{font-size:19px;flex-wrap:wrap;gap:2px 8px}
+.act2{grid-column:1/-1;display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:8px}.act2 .btn{justify-content:center;padding:10px 6px;font-size:13px}.rw .wl{position:static;box-shadow:none;border:1.5px solid var(--bd)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px}.rail::-webkit-scrollbar{display:none}.rail>.card{flex:0 0 270px;scroll-snap-align:start}
+.bn{display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid #ece9f8;border-radius:22px;background:#fff;box-shadow:0 10px 30px rgba(60,40,140,.07)}.bn h3{font-size:18px}.bn p{margin:0;color:var(--mu);font-size:13px}.bst{display:flex;padding-left:14px}.th2{width:84px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:2px solid #fff;margin-left:-14px;box-shadow:0 4px 12px rgba(10,5,40,.15)}.th2 svg{width:100%;height:100%;display:block}
+.bg3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.nl{background:var(--li);color:#11121A;border-radius:28px;padding:44px 24px;margin:0 20px;text-align:center}.nl h2{margin-bottom:8px}.nl p{margin:0 auto 20px;max-width:460px}.nlf{display:flex;gap:10px;max-width:520px;margin:0 auto}.nlf input{flex:1;min-width:0;height:48px;padding:0 18px;border:0;border-radius:99px}.nl .btn{background:var(--dk);box-shadow:none}.nlm{margin-top:12px;font-weight:700;font-size:14px}
+@media(min-width:981px){.ham{display:none}.ac{display:inline-flex}.sf{order:3;flex:1;max-width:600px;margin:0 auto}.ic{order:4;margin:0}.acc{width:auto;border-radius:99px;padding:0 16px;display:flex}.acc::after{content:"Sign in";font-size:13px;font-weight:700}}
+@media(max-width:980px){html{scroll-padding-top:120px}.mg{grid-template-columns:1fr}.mcs{grid-template-columns:1fr 1fr}.rows{grid-template-columns:1fr}.pcs{grid-template-columns:repeat(2,1fr)}.sd{padding:32px}}
+@media(max-width:560px){.ic a[href="#account"]{display:grid!important}.mcs{grid-template-columns:1fr}.sd{grid-template-columns:1fr;min-height:230px;padding:24px 20px}.sd .ar{position:absolute;right:-12%;bottom:-8%;width:62%;opacity:.3}.sd p{font-size:14px}.pcs{gap:10px}.pc{padding:14px;min-height:140px}.rw{grid-template-columns:104px minmax(0,1fr);gap:8px 12px;padding:10px}.rb h3{font-size:15px}.rb p{font-size:12px}.rb .pr{font-size:17px}.nlf{flex-direction:column}.nl{margin:0 10px;padding:32px 16px}.rail>.card{flex-basis:78%}
+.card .cb small{font-size:10px}.cb h3{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cb p{font-size:12px;min-height:32px}.pr{font-size:17px}.cb{padding:10px 10px 12px}
+#categories .cg{grid-template-columns:repeat(2,1fr)!important;gap:10px}#categories .cat{min-height:180px;padding:14px}#categories .cat h3{font-size:16px}#categories .cat p,#categories .cat small{display:none}#categories .cat .n{left:14px;top:12px}.tile{min-height:150px;padding:16px}.tile h3{font-size:16px}.tile p{font-size:12px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ece7ff"/></linearGradient><linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9a7bff"/><stop offset="1" stop-color="#4a2fb8"/></linearGradient></defs></svg>
+<div id="app"></div><div id="live" class="sr" role="status" aria-live="polite"></div>
+<script>
+const C=[
+{s:"ebooks",en:"E-books & Guides",bn:"ইবুক ও গাইড",d:"Educational PDFs, practical guides, business e-books and learning resources.",f:"#7957E8",t:"#3a2a8c"},
+{s:"prompts",en:"Prompt Packs",bn:"প্রম্পট প্যাক",d:"ChatGPT and Claude prompts and specialised prompt collections.",f:"#171725",t:"#4b3aa8"},
+{s:"templates",en:"Templates",bn:"টেমপ্লেট",d:"Business, Notion and Excel templates, documents and productivity kits.",f:"#5b6cf0",t:"#7957E8"},
+{s:"content",en:"Content Packs",bn:"কনটেন্ট প্যাক",d:"Social content, captions, scripts and ready-to-use marketing bundles.",f:"#9a7bff",t:"#c05cd8"},
+{s:"designs",en:"Designs",bn:"ডিজাইন",d:"Social designs, graphics, posters and branding assets.",f:"#2b2b4a",t:"#7957E8"},
+{s:"apps",en:"Apps",bn:"অ্যাপস",d:"Productivity tools, digital utilities and software products.",f:"#4a3aa8",t:"#171725"},
+{s:"free",en:"Free Resources",bn:"ফ্রি রিসোর্স",d:"Free guides and articles to get started. No payment needed, ever.",f:"#3a2a8c",t:"#7957E8"},
+{s:"services",en:"Services",bn:"সার্ভিস",d:"Done-for-you setup services by Grafexo, ordered through the Facebook Page.",f:"#2a1a73",t:"#5b6cf0"}];
+const taka=n=>"৳"+n.toLocaleString("en-US"),disc=(p,o)=>Number.isFinite(o)&&o>p&&p>=0?Math.round((o-p)/o*100):0,cat=s=>C.find(c=>c.s===s);
+const post=(x,y,r,c)=>`<g transform="rotate(${r} ${x+50} ${y+65})"><rect x="${x}" y="${y}" width="100" height="130" rx="12" fill="url(#gw)"/><rect x="${x+8}" y="${y+8}" width="84" height="66" rx="8" fill="${c}"/><circle cx="${x+50}" cy="${y+41}" r="14" fill="#fff" opacity=".85"/><rect x="${x+8}" y="${y+84}" width="60" height="7" rx="3.5" fill="#d9d3f5"/><rect x="${x+8}" y="${y+98}" width="44" height="7" rx="3.5" fill="#d9d3f5"/><path d="M${x+80} ${y+116}c-9-6-12-10-9-14 3-3 7-1 9 2 2-3 6-5 9-2 3 4 0 8-9 14z" fill="#ff5d8f"/></g>`;
+const FG={
+ebooks:t=>{const L=(t||"TECH STORE").toUpperCase().match(/.{1,11}(\s|$)/g)||["TECH STORE"];return `<ellipse cx="205" cy="270" rx="105" ry="11" fill="#0a0528" opacity=".3"/><path d="M124 52l16-12v212l-16 10z" fill="#2a1a73"/><path d="M270 40l14 8v210l-14-8z" fill="#fff"/><rect x="140" y="40" width="130" height="212" rx="3" fill="url(#gp)"/><path d="M140 40h130v70L140 190z" fill="#fff" opacity=".07"/><rect x="152" y="54" width="26" height="5" rx="2.5" fill="#C5F542"/>${L.slice(0,3).map((s,i)=>`<text x="152" y="${92+i*20}" font-size="16" font-weight="800" fill="#fff">${s.trim()}</text>`).join("")}<circle cx="236" cy="210" r="20" fill="#C5F542"/><text x="236" y="216" text-anchor="middle" font-size="15" font-weight="800" fill="#11121A">PDF</text>`},
+prompts:t=>`<rect x="80" y="36" width="240" height="228" rx="18" fill="url(#gw)"/><circle cx="102" cy="58" r="5" fill="#ff6b6b"/><circle cx="118" cy="58" r="5" fill="#ffd166"/><circle cx="134" cy="58" r="5" fill="#7bd88f"/><text x="100" y="91" font-size="13" font-weight="800" fill="#7957E8">${(t||"PROMPTS").slice(0,24)}</text><rect x="100" y="102" width="200" height="8" rx="4" fill="#d9d3f5"/><rect x="100" y="118" width="170" height="8" rx="4" fill="#d9d3f5"/><rect x="100" y="140" width="200" height="56" rx="12" fill="#f1ecff"/><text x="112" y="162" font-size="12" font-weight="800" fill="#7957E8">✦ PROMPT</text><rect x="112" y="172" width="150" height="7" rx="3.5" fill="#b9a6ff"/><rect x="100" y="210" width="90" height="26" rx="13" fill="#C5F542"/><text x="145" y="227" text-anchor="middle" font-size="12" font-weight="800" fill="#11121A">Copy</text><rect x="198" y="210" width="60" height="26" rx="13" fill="#171725"/>`,
+templates:t=>`<rect x="48" y="40" width="304" height="224" rx="16" fill="url(#gw)"/><path d="M48 56a16 16 0 0116-16h272a16 16 0 0116 16v14H48z" fill="#f1ecff"/><circle cx="68" cy="55" r="4" fill="#ff6b6b"/><circle cx="82" cy="55" r="4" fill="#ffd166"/><circle cx="96" cy="55" r="4" fill="#7bd88f"/><text x="112" y="59" font-size="10" font-weight="800" fill="#7957E8">${(t||"TEMPLATE").slice(0,26)}</text><rect x="60" y="82" width="58" height="170" rx="10" fill="#f6f4ff"/>${[0,1,2,3].map(i=>`<rect x="68" y="${94+i*22}" width="${i?42:34}" height="8" rx="4" fill="${i?"#d9d3f5":"#7957E8"}"/>`).join("")}${[["#7957E8",3],["#C5F542",2],["#ff8fb8",2]].map((c,i)=>`<g transform="translate(${130+i*74} 82)"><rect width="66" height="10" rx="5" fill="${c[0]}"/>${Array.from({length:c[1]},(_,j)=>`<rect y="${20+j*50}" width="66" height="42" rx="8" fill="#f6f4ff" stroke="#e7e5f3"/><rect x="8" y="${30+j*50}" width="40" height="6" rx="3" fill="#b9a6ff"/><rect x="8" y="${44+j*50}" width="28" height="6" rx="3" fill="#d9d3f5"/>`).join("")}</g>`).join("")}`,
+content:()=>post(50,70,-9,"#b9a6ff")+post(150,50,0,"#7957E8")+post(250,72,9,"#ff8fb8"),
+designs:()=>`<g transform="rotate(-10 140 150)"><rect x="80" y="50" width="120" height="170" rx="10" fill="#C5F542"/><circle cx="140" cy="115" r="30" fill="#171725"/><rect x="96" y="165" width="88" height="10" rx="5" fill="#171725"/><rect x="96" y="184" width="56" height="8" rx="4" fill="#171725" opacity=".5"/></g><g transform="rotate(8 250 150)"><rect x="190" y="40" width="130" height="190" rx="10" fill="url(#gw)"/><path d="M190 50a10 10 0 0110-10h110a10 10 0 0110 10v90H190z" fill="url(#gp)"/><circle cx="290" cy="90" r="26" fill="#C5F542"/><rect x="204" y="156" width="80" height="12" rx="6" fill="#171725"/><rect x="204" y="178" width="102" height="8" rx="4" fill="#d9d3f5"/><rect x="204" y="194" width="70" height="8" rx="4" fill="#d9d3f5"/></g>`,
+apps:t=>`<rect x="132" y="14" width="136" height="272" rx="28" fill="#171725"/><rect x="140" y="22" width="120" height="256" rx="22" fill="url(#gp)"/><rect x="178" y="30" width="44" height="8" rx="4" fill="#171725"/><text x="152" y="72" font-size="11" font-weight="800" fill="#fff" opacity=".8">${(t||"APP").toUpperCase().slice(0,14)}</text><circle cx="200" cy="140" r="42" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="9"/><circle cx="200" cy="140" r="42" fill="none" stroke="#C5F542" stroke-width="9" stroke-linecap="round" stroke-dasharray="170 264" transform="rotate(-90 200 140)"/><text x="200" y="146" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">25:00</text><rect x="152" y="206" width="96" height="30" rx="15" fill="#C5F542"/><text x="200" y="226" text-anchor="middle" font-size="12" font-weight="800" fill="#11121A">START</text><rect x="152" y="246" width="96" height="8" rx="4" fill="#fff" opacity=".25"/>`,
+free:t=>FG.ebooks(t),
+services:t=>FG.templates(t)};
+let id=0;
+const GR=[["#7957E8","#2a1a73"],["#5b6cf0","#7957E8"],["#171725","#4b3aa8"],["#9a7bff","#c05cd8"],["#2b2b4a","#7957E8"]];
+const art=(c,i,t)=>{const n=++id,g=GR[i%5];return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="b${n}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${g[0]}"/><stop offset="1" stop-color="${g[1]}"/></linearGradient><radialGradient id="r${n}" cx=".5" cy=".38" r=".75"><stop stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="url(#b${n})"/><rect width="400" height="300" fill="url(#r${n})"/><circle cx="${60+i*53%280}" cy="${40+i*37%90}" r="110" fill="#fff" opacity=".08"/><circle cx="${340-i*41%200}" cy="280" r="90" fill="#C5F542" opacity=".14"/><g>${FG[c.s](t)}</g></svg>`};
+const hv=()=>`<svg class="hv" viewBox="0 0 600 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><defs><filter id="hsd" x="-15%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#2a1a73" flood-opacity=".32"/></filter></defs><ellipse cx="300" cy="301" rx="236" ry="11" fill="#3a2a8c" opacity=".14"/><g class="hg" style="animation-delay:1.4s"><g filter="url(#hsd)"><svg x="164" y="52" width="300" height="225" viewBox="40 30 320 240">${FG.templates("AI Prompt Pack")}</svg></g></g><g class="hg" style="animation-delay:.2s"><g filter="url(#hsd)"><svg x="16" y="40" width="180" height="225" viewBox="100 25 200 250">${FG.ebooks("AI Video Mastery")}</svg></g></g><g class="hg" style="animation-delay:.9s"><g filter="url(#hsd)"><svg x="424" y="34" width="150" height="262.5" viewBox="120 10 160 280">${FG.apps("Content Calendar")}</svg></g></g></svg>`;
+const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+/* Product catalogue: real Tech Store products. sz/ver/lic/upd stay null where no value is defined. */
+const S=[
+["AI Video Mastery — Create Viral Reels & Shorts with AI Tools","ebooks","A complete practical guide to creating viral Reels and Shorts with AI tools.",1999,0,"2026-12-04",1,"PDF, 69 pages","Any phone, tablet or computer",["69-page PDF ebook","10 practical chapters","Copy-ready AI prompts","7-day action plan"],["Hooks and scripts that hold attention","AI voice, visuals and CapCut editing workflow","Titles, thumbnails and a posting system","Playbooks for Facebook, YouTube, Instagram and TikTok"],"English","https://prothoy.gumroad.com"],
+["AI-Powered Business — Premium Bundle","ebooks","Two complete ebooks in one bundle: AI-Powered Business and Freelancing with AI.",2999,0,"2026-12-04",1,"PDF bundle, 2 ebooks","Any phone, tablet or computer",["AI-Powered Business ebook (PDF)","Freelancing with AI ebook (PDF)","Premium Edition 2026 content"],["Build a business around AI services","Freelancing with AI, from zero to first client","Practical systems and checklists"],"English","https://prothoy.gumroad.com/l/jvhzzad"],
+["Bangla AI Guide","ebooks","A beginner-friendly Bangla guide to using AI tools with confidence.",499,0,"2026-12-04",1,"PDF, 28 pages","Any phone, tablet or computer",["28-page PDF ebook in Bangla","Step-by-step free tool guides","Sample prompts with explanations","7-day start plan and final checklist"],["Fully written in Bangla script","ChatGPT, Claude, Gemini and Kimi covered","AI image, voice and video basics","Scam safety for Bangladeshi users"],"Bangla","https://prothoy.gumroad.com"],
+["Freelancing Roadmap (Bangla)","ebooks","A 90-day Bangla roadmap from choosing a skill to landing a first freelance client.",499,0,"2026-12-04",1,"PDF, 21 pages","Any phone, tablet or computer",["21-page PDF roadmap in Bangla","13-week plan, days 1 to 90","Pricing table in USD and BDT","30-day day-by-day checklist"],["Skill selection with honest difficulty notes","Fiverr, Upwork and local client routes","Payoneer, bKash and bank payments explained","Scams to avoid"],"Bangla","https://prothoy.gumroad.com"],
+["CapCut Video Editing Guide (Bangla)","ebooks","A complete Bangla guide to editing scroll-stopping videos in CapCut.",499,0,"2026-12-04",1,"PDF, 28 pages","Any phone, tablet or computer",["28-page PDF guide in Bangla","Export settings for Reels and Shorts","Full worked example: a 60-second reel","7-day practice plan"],["Captions, effects, audio and colour in CapCut","Speed ramping and templates","Copyright-safe music guidance","Common editing mistakes to avoid"],"Bangla","https://prothoy.gumroad.com"],
+["Canva Design Guide (Bangla)","ebooks","Learn poster, thumbnail and logo design with free Canva, in Bangla.",399,0,"2026-12-04",0,"PDF, 17 pages","Any phone, tablet or computer",["17-page PDF guide in Bangla","5 step-by-step design walkthroughs","Free vs Pro limits explained honestly","8 practice exercises"],["Posters, thumbnails, logos and covers","Colour, fonts and spacing principles","Brand kit workarounds on the free plan","Correct sizes and export settings"],"Bangla","https://prothoy.gumroad.com"],
+["YouTube Channel Start Guide (Bangla)","ebooks","Start and grow a YouTube channel the honest way, explained in Bangla.",399,0,"2026-12-04",0,"PDF, 18 pages","Any phone, tablet or computer",["18-page PDF guide in Bangla","First-10-videos plan","Day-by-day 30-day plan","Title and thumbnail formulas"],["Channel setup step by step","Honest monetisation requirements","Shorts vs long videos compared","12 common mistakes to avoid"],"Bangla","https://prothoy.gumroad.com"],
+["Facebook Page Growth Guide (Bangla)","ebooks","Set up and grow a Facebook creator page with organic content, in Bangla.",399,0,"2026-12-04",0,"PDF, 12 pages","Any phone, tablet or computer",["12-page PDF guide in Bangla","Full page setup checklist","30-day content plan","Weekly review routine"],["Hook formulas with Bangla examples","Watch-time and retention tactics","Comment and inbox handling","No bought followers, ever"],"Bangla","https://prothoy.gumroad.com"],
+["Instagram Growth Guide (Bangla)","ebooks","Grow on Instagram with Reels, hooks and an honest organic plan, in Bangla.",399,0,"2026-12-04",0,"PDF, 20 pages","Any phone, tablet or computer",["20-page PDF guide in Bangla","Reels production system","30-day posting plan","Insights reading guide"],["10 hook formulas with examples","Stories and Highlights strategy","Honest hashtag guidance","Staged 0 to 1,000 follower plan"],"Bangla","https://prothoy.gumroad.com"],
+["TikTok Growth Guide (Bangla)","ebooks","A Bangla guide to TikTok content, hooks and steady organic growth.",399,0,"2026-12-04",0,"PDF, 23 pages","Any phone, tablet or computer",["23-page PDF guide in Bangla","12 hook formulas","30-day content plan","TikTok LIVE basics"],["How watch time and rewatch drive reach","8 formats that work in Bangladesh","Honest monetisation notes for Bangladesh","10 mistakes that stall growth"],"Bangla","https://prothoy.gumroad.com"],
+["Online Shop Start Guide (Bangla)","ebooks","Start an online shop in Bangladesh: page setup, pricing, delivery and COD, in Bangla.",499,0,"2026-12-04",0,"PDF, 25 pages","Any phone, tablet or computer",["25-page PDF guide in Bangla","Worked pricing example","Customer message templates","30-day launch plan"],["Facebook shop and Daraz basics","Phone product photography","COD and courier handling in Bangladesh","Fraud and return handling"],"Bangla","https://prothoy.gumroad.com"],
+["Logo Design Guide (Bangla)","ebooks","Logo design principles and step-by-step walkthroughs, in Bangla.",399,0,"2026-12-04",0,"PDF, 30 pages","Any phone, tablet or computer",["30-page PDF guide in Bangla","3 step-by-step logo walkthroughs","Colour psychology table","8 practice exercises"],["5 logo types with examples","Free tools reviewed honestly","PNG, SVG and PDF formats explained","Client delivery folder structure"],"Bangla","https://prothoy.gumroad.com"],
+["Bangla Kids Story Book","ebooks","Five original Bangla moral stories for children, with a one-line lesson in each.",299,0,"2026-12-04",0,"PDF, 5 stories","Any phone, tablet or computer",["15-page PDF story book","5 original Bangla stories","A moral at the end of each story","Note page for parents"],["Stories about kindness and honesty","Hard work, curiosity and helping others","Simple language for young readers","Read-aloud friendly"],"Bangla","https://prothoy.gumroad.com"],
+["AI Prompt Pack for Freelancers — 100 Prompts","prompts","100 copy-paste prompts for proposals, scripts, design briefs and client work.",499,0,"2026-12-04",0,"PDF, 36 pages","Any phone, tablet or computer",["36-page PDF prompt pack","100 copy-paste prompts","Prompts in 8 categories","A usage note with every prompt"],["Proposals and gig descriptions","Video scripts and social posts","Client emails and product descriptions","YouTube titles and hooks"],"English + Banglish","https://prothoy.gumroad.com"],
+["AI Image Prompt Pack — 200 Prompts","prompts","200 copy-paste image prompts with the best free tool for each.",599,0,"2026-12-04",0,"PDF, 47 pages","Any phone, tablet or computer",["47-page PDF prompt pack","200 copy-paste image prompts","25 prompts in each of 8 categories","Best free tool named for every prompt"],["Portraits and product photos","Posters, thumbnails and logos","3D characters and backgrounds","A one-line tip with every prompt"],"English","https://prothoy.gumroad.com"],
+["AI Tools Directory 2026 — 100 Tools","ebooks","100 AI tools organised by category, with free-plan notes for each.",499,0,"2026-12-04",0,"PDF, 23 pages","Any phone, tablet or computer",["23-page PDF directory","100 tools in 10 categories","Free-plan note for every tool","A free starter stack suggestion"],["Chat, image, video and voice tools","Writing, design and coding tools","Honest free vs paid labels","How to choose the right tool"],"English","https://prothoy.gumroad.com"],
+["50 Viral Shorts Script Pack","content","50 ready Banglish Reels and Shorts scripts with hooks and CTAs.",499,0,"2026-12-04",0,"PDF, 54 pages","Any phone, tablet or computer",["54-page PDF script pack","50 complete short scripts","Hook, body and CTA in every script","Topics across AI and tech"],["Hook in the first 3 seconds","About 100 to 150 speakable words each","Made for Reels, Shorts and TikTok","Structured on formats that retain viewers"],"Banglish","https://prothoy.gumroad.com"],
+["30-Day Social Media Content Calendar","content","A day-by-day 30-day posting plan for a tech or AI page.",299,0,"2026-12-04",0,"PDF, 6 pages","Any phone, tablet or computer",["30-day posting calendar (PDF)","A topic, hook and CTA for every day","Weekly review checklist","Topic reuse tips"],["Reels, posters, carousels and stories","One secret topic every week","Bangladesh posting-time suggestions","Built for a tech or AI page"],"Banglish","https://prothoy.gumroad.com"],
+["CV / Resume Template Pack","templates","Five fill-in CV templates for freelancers, editors, designers and graduates.",399,0,"2026-12-04",0,"PDF, 5 templates","Any phone, tablet or computer",["29-page PDF pack","5 complete CV templates","Example wording for every section","Full guide to filling and sending"],["Freelancer, editor and designer CVs","Virtual assistant and graduate CVs","Strong vs weak bullet examples","ATS keyword and formatting tips"],"English","https://prothoy.gumroad.com"],
+["Freelancing Proposal Template Pack","templates","Ten ready proposal templates for Fiverr, Upwork and direct clients.",399,0,"2026-12-04",0,"PDF, 10 templates","Any phone, tablet or computer",["41-page PDF pack","10 full proposal templates","Pricing message templates","Follow-up message templates"],["Fiverr, Upwork and direct clients","A why-this-works note per template","Deposit and price-increase wording","60-second pre-send checklist"],"English","https://prothoy.gumroad.com"],
+["Business Email Template Pack — 40 Emails","templates","40 ready business emails for clients, payments and partnerships.",399,0,"2026-12-04",0,"PDF, 34 pages","Any phone, tablet or computer",["34-page PDF pack","40 ready business emails","Subject lines for every email","Tone guide and pre-send checklist"],["Payment requests and late follow-ups","Quotations, proposals and updates","Complaint and refund replies","Partnership and job emails"],"English","https://prothoy.gumroad.com"],
+["Notion Productivity Template Pack","templates","Five Notion templates written out in full, ready to rebuild step by step.",499,0,"2026-12-04",0,"PDF, 23 pages","Any phone, tablet or computer",["23-page PDF pack","5 complete Notion templates","Full property tables and views","Numbered rebuild steps"],["Personal dashboard and client tracker","Content planner and finance tracker","Goal and habit tracker","Honest Notion free-plan limits"],"English","https://prothoy.gumroad.com"],
+["Website Template Pack — 3 HTML Templates","templates","Three complete single-file HTML website templates plus a customising guide.",599,0,"2026-12-04",0,"HTML files + guide PDF","Any phone, tablet or computer",["3 single-file HTML templates","15-page customising guide (PDF)","Portfolio, agency and shop layouts","Free publishing steps for Vercel and Netlify"],["Mobile-responsive designs","Edit name, text, images and links","No build tools needed","Navy and glowing-blue styling"],"English","https://prothoy.gumroad.com"],
+["Small Business Toolkit","templates","Invoice, quotation, price list and order templates for Bangladeshi small businesses.",399,0,"2026-12-04",0,"PDF, 10 pages","Any phone, tablet or computer",["10-page PDF toolkit","6 fill-in business templates","Field-by-field usage guide","bKash, Nagad and bank payment blocks"],["Invoice and quotation templates","Price list and client order sheet","Delivery tracker with COD column","Monthly income and expense sheet"],"Bangla + English","https://prothoy.gumroad.com"],
+["Budget Planner Pack","templates","Budget, savings, loan and expense sheets with a Bangla and English guide.",299,0,"2026-12-04",0,"PDF, 17 pages","Any phone, tablet or computer",["17-page PDF planner pack","5 money worksheets","Worked examples with real numbers","Monthly review checklist"],["Monthly budget sheet","Savings goal and loan trackers","Daily expense log","Seller price-calculation sheet"],"Bangla + English","https://prothoy.gumroad.com"],
+["Thumbnail Template Pack","designs","15 thumbnail layout recipes with sizes, colour combos and headline formulas.",499,0,"2026-12-04",0,"PDF + 5 sample thumbnails","Any phone, tablet or computer",["16-page PDF recipe book","15 thumbnail layout recipes","5 ready sample thumbnails (PNG)","Quick-pick table and 10-second test"],["Sizes for 1280x720 and 1080x1920","Colour combos in the Tech Store palette","Banglish and English headline formulas","Do and don't list per recipe"],"Banglish","https://prothoy.gumroad.com"],
+["AI Design Resource Pack — 12 Images","designs","12 premium navy-and-blue AI design images for posters and thumbnails.",399,0,"2026-12-04",0,"PNG images + guide","Any phone, tablet or computer",["12 AI design images (PNG)","Short usage guide (PDF)","Navy and glowing-blue themes","Robot, astronaut, rocket and more"],["Poster and thumbnail backgrounds","Presentation-ready artwork","No text baked into the images","Use notes included"],"English","https://prothoy.gumroad.com"],
+["AI Stock Photo Pack Vol. 1 — 12 Photos","designs","12 photorealistic AI stock photos for business and creator content.",399,0,"2026-12-04",0,"PNG images + guide","Any phone, tablet or computer",["12 AI stock photos (PNG)","Guide with keywords per photo","Business and creator scenes","Suggested uses for every photo"],["Meetings, freelancing and delivery","Online shopping and teaching","Small shop and support scenes","No logos or text in images"],"English","https://prothoy.gumroad.com"],
+["Print Design — AI IS MY TEAM (T-shirt)","designs","A glowing blue robot T-shirt design reading AI IS MY TEAM, on a transparent background.",499,0,"2026-12-04",0,"Transparent PNG","Any phone, tablet or computer",["Transparent PNG design file","1600x1600 resolution","Ready for print-on-demand upload","Robot artwork with bold lettering"],["Transparent background","Works on dark and light shirts","Premium glowing-blue style","Designed for creators"],"English","https://prothoy.gumroad.com"],
+["Free PDF Guide","free","Our free PDF guide, shared through the Tech Prothoy WhatsApp channel.",0,0,"2026-12-04",0,"PDF guide via WhatsApp channel","Any phone, tablet or computer",["Free PDF guide","Delivered in the WhatsApp channel","New guides announced on the channel","No payment needed"],["Join the channel to receive it","Guides in Bangla","Made for AI and tech learners","Completely free"],"Bangla","https://whatsapp.com/channel/0029VbEbYSH4Spk9FcXSzw25"],
+["Free AI Tools Articles","free","Five free beginner-friendly articles about AI tools on the AI Tools Hub website.",0,0,"2026-12-04",0,"5 free articles (web)","Any phone, tablet or computer",["5 free articles","Read online, no signup","Beginner-friendly topics","New articles added over time"],["Free AI tools to try first","Making your first AI video","ChatGPT vs Claude vs Gemini","AI photo editing tools"],"English","https://ai-tools-hub-ashen.vercel.app"],
+["AI Automation Setup for Facebook Page","services","We set up Meta AI auto-reply and comment automation on your Facebook Page.",2500,0,"2026-12-04",0,"Setup service by Grafexo","Any phone, tablet or computer",["Meta Business Agent configuration","Comment-to-message automation","Testing and handover","Setup by Grafexo"],["Replies in your customers' language","Appointment booking option available","Honest scope: new and inactive chats","Order by messaging the Page"],"Bangla + English","https://www.facebook.com/TechProthoy"]
+].map((r,k)=>({i:k+1,n:r[0],c:r[1],d:r[2],p:r[3],o:r[4],t:r[5],f:r[6],sales:0,fmt:r[7],compat:r[8],inc:r[9],ft:r[10],lang:r[11],lk:r[12],sz:null,ver:null,lic:null,upd:null}));
+const K=[{s:"ai",n:"AI Productivity Collection",d:"Prompts and tools to get more done.",ids:[14,15,16,22],g:"#7957E8,#3a2a8c"},{s:"biz",n:"Business Growth Bundle",d:"Guides and templates to grow your business.",ids:[4,20,21,24],g:"#171725,#4b3aa8"},{s:"cre",n:"Creator Toolkit",d:"Content and designs for creators.",ids:[17,18,26,5],g:"#5b6cf0,#c05cd8"},{s:"pre",n:"Premium Digital Resources",d:"Our most complete resources in one place.",ids:[1,2,15],g:"#2b2b4a,#7957E8"}];
+/* Trust copy: only describes what exists today. Future features are labelled as planned. */
+const W=[["CLEAR PRODUCT DETAILS","Each listing shows format, file size, version and contents, or says plainly when a detail is not defined yet.","<path d='M4 4h10a4 4 0 014 4v12H8a4 4 0 01-4-4z'/>"],["DIGITAL ONLY","Payment and delivery are handled securely by Gumroad; your file arrives by email right after payment.","<path d='M13 2L4 14h7l-1 8 9-12h-7z'/>"],["HONEST PRICING","A discount is shown only when a real original price is set.","<path d='M12 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 16.8 6.1 20l1.2-6.5L2.5 8.9 9.1 8z'/>"],["POLICIES FIRST","Refund, privacy and terms pages are published below — please read them before ordering.","<path d='M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z'/>"]];
+const FQ=[["How will I receive my product?","Right after payment, Gumroad emails you the download link for your file. Free items open their link directly, with no payment needed."],["Which payment methods can I use?","Gumroad accepts international cards. bKash and Nagad are not accepted on Gumroad; for local payment, message the Tech Prothoy Facebook Page and we will help you."],["What is the refund policy?","If a file is broken or you received the wrong product, message the Tech Prothoy Facebook Page within 7 days of purchase for a replacement or a refund."],["Will products include updates?","Each product page states exactly what is included. When a guide is significantly updated, the new edition is announced on the Tech Prothoy page."],["Do I need an account?","No account is needed on this site. Checkout is handled by Gumroad; you only need an email address for delivery."]];
+const INFO={about:["About TECH STORE","Tech Prothoy is the AI and technology education brand of Prothoy Chakraborty, a creator and educator from Chattogram, Bangladesh. TECH STORE is his digital product shop: practical ebooks, AI prompt packs, templates, content packs and design resources in Bangla and English, made for creators, freelancers and small businesses. Every product is written from real workflows used on the Tech Prothoy page and at Grafexo, his creative agency.",[]],contact:["Contact","Message the Tech Prothoy Facebook Page: https://www.facebook.com/TechProthoy · Join the WhatsApp channel: https://whatsapp.com/channel/0029VbEbYSH4Spk9FcXSzw25 · Email: techprothoy@gmail.com. We usually reply within a day.",[]],privacy:["Privacy Policy","This site is a product catalogue: it does not collect accounts, passwords or payment details. Checkout happens on Gumroad, which processes your payment and email delivery under its own privacy policy. This site stores only your cart, wishlist and recently viewed products in your own browser (localStorage); nothing is sent to us. If you contact us through Facebook or WhatsApp, those platforms handle your messages under their own policies.",[]],terms:["Terms & Conditions","Products are digital goods delivered by Gumroad after payment. Prices are shown in Bangladeshi taka; Gumroad checkout charges in USD at the current exchange rate. Your purchase is for your own use only: please do not resell, redistribute or publicly share the files. Product descriptions state exactly what is included. Results from using any guide depend on your own work, and no income or growth is guaranteed.",[]],refund:["Refund Policy","Because products are digital downloads, refunds are limited. If a file is broken, incomplete or not what was described, message the Tech Prothoy Facebook Page within 7 days of purchase and we will replace the file or refund you. Please check the product description, format and language before ordering.",[]]};
+const ND='<span class="tbd">Not yet defined</span>',live=t=>{document.getElementById("live").textContent=t};
+const ld=k=>{try{const a=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(a)?[...new Set(a.filter(i=>Number.isInteger(i)&&S.some(p=>p.i===i)))].slice(0,50):[]}catch(e){return[]}},esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let fs=0,nv=0,cart=ld("ts_cart"),wl=ld("ts_wl"),rv=ld("ts_rv"),cp="",Q={q:"",c:"",pm:"",min:"",max:"",s:"new",n:8};
+const save=()=>{try{localStorage.setItem("ts_cart",JSON.stringify(cart));localStorage.setItem("ts_wl",JSON.stringify(wl));localStorage.setItem("ts_rv",JSON.stringify(rv))}catch(e){}},gp=i=>S.find(p=>p.i===i),by=(a,f)=>[...a].sort(f),num=v=>{const n=Number(v);return Number.isInteger(n)&&gp(n)?n:null},inK=p=>K.filter(k=>k.ids.includes(p.i));
+/* On-site coupon field is informational only; real coupon codes are applied on Gumroad at checkout. */
+const CP={DEMO10:{type:"percent",value:10,min:0,expires:null,limit:null,used:0,active:true}};
+const coupon=(code,sub)=>{if(!code)return{ok:false,d:0,err:""};if(!Object.hasOwn(CP,code))return{ok:false,d:0,err:"Invalid coupon code."};const c=CP[code];if(!c.active)return{ok:false,d:0,err:"This coupon is not active."};if(c.expires&&Date.now()>Date.parse(c.expires))return{ok:false,d:0,err:"This coupon has expired."};if(c.limit!==null&&c.used>=c.limit)return{ok:false,d:0,err:"This coupon has reached its usage limit."};if(sub<c.min)return{ok:false,d:0,err:"Minimum purchase of "+taka(c.min)+" required."};return{ok:true,d:Math.min(sub,c.type==="percent"?Math.round(sub*c.value/100):c.value),err:""}};
+const tot=()=>{const s=cart.reduce((a,i)=>a+gp(i).p,0),c=coupon(cp,s);return{s,c,d:c.d,t:s-c.d}};
+const smp="";
+const HP="<path d='M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z'/>";
+/* Asset structure: real files go in assets/products/<slug>/{cover,contents,details,bundle}.webp and are registered here by product id. Empty means generated artwork is used. */
+const ASSETS={};
+const MEDIA=[["cover","Cover"],["contents","Contents"],["details","File details"],["bundle","Bundle"]],media=p=>MEDIA.filter(m=>m[0]!=="bundle"||inK(p).length).map(m=>({k:m[0],l:m[1]})),real=(p,k)=>(ASSETS[p.i]||{})[k];
+const mk=(p,k)=>{if(real(p,k))return `<img src="${esc(real(p,k))}" alt="${esc(p.n)}: ${k} image" loading="lazy" decoding="async" width="800" height="600">`;if(k==="cover")return art(cat(p.c),p.i,p.n);const v=x=>x?esc(x):ND;return `<div class="mkp">${{contents:`<h3>Contents</h3><ul class="ck">${p.inc.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`,details:`<h3>File details</h3><dl><dt>Format</dt><dd>${esc(p.fmt)}</dd><dt>File size</dt><dd>${v(p.sz)}</dd><dt>Version</dt><dd>${v(p.ver)}</dd><dt>Compatibility</dt><dd>${esc(p.compat)}</dd></dl>`,bundle:`<h3>Appears in collections</h3><ul class="ck">${inK(p).map(k=>`<li>${esc(k.n)}</li>`).join("")}</ul>`}[k]}<p class="mkn">Generated preview based on this product's contents.</p></div>`},big=(p,k)=>mk(p,k);
+const pbtn=p=>cart.includes(p.i)?"In Cart ✓":"Add to Cart",price=p=>{const d=disc(p.p,p.o);return `${taka(p.p)}${d?`<s><span class="sr">Original price </span>${taka(p.o)}</s>`:""}`};
+const card=p=>{const c=cat(p.c),d=disc(p.p,p.o),w=wl.includes(p.i),n=esc(p.n);return `<article class="card"><a href="#p-${p.i}" class="cv" aria-label="${n}: view details">${d?`<span class="dc">-${d}%</span>`:""}${art(c,p.i,p.n)}</a><button type="button" class="wl" data-wl="${p.i}" aria-pressed="${w}" aria-label="${w?"Remove from":"Add to"} wishlist: ${n}"><svg viewBox="0 0 24 24" aria-hidden="true">${HP}</svg></button><div class="cb"><small>${c.en}</small><h3><a href="#p-${p.i}">${n}</a></h3><p>${esc(p.d)}</p><div class="pr">${price(p)}</div><div class="act"><button class="btn sm" data-add="${p.i}">${pbtn(p)}</button><button class="btn l sm" data-buy="${p.i}">${p.p===0?"Get Free":"Buy Now"}</button><a class="lnk" href="#p-${p.i}">View Details →</a></div></div></article>`};
+const sh=(t,s,l)=>`<div class="sech"><div><h2>${t}</h2><p class="sub">${s}</p></div>${l?`<a href="${l[0]}">${l[1]}</a>`:""}</div>`,none=t=>`<p class="empty">${t}</p>`;
+const SI="<circle cx='11' cy='11' r='7'/><path d='M21 21l-4.5-4.5'/>";
+const mega=()=>`<div class="mega" id="mega" hidden><div class="w mg"><div class="mcs">${C.map(c=>`<a class="mc" href="#cat-${c.s}"><span class="mi" style="background:linear-gradient(145deg,${c.f},${c.t})"></span><span><b>${c.en}</b><small>${S.filter(p=>p.c===c.s).length} products</small></span></a>`).join("")}</div><div class="mx"><b>Collections</b>${K.map(k=>`<a href="#col-${k.s}">${k.n}</a>`).join("")}<b>Shop</b><a href="#products">All products</a><a href="#offers">Special offers</a><a href="#wishlist">Wishlist</a></div></div></div>`;
+const header=h=>`<header class="hd"><div class="w nav"><button type="button" class="ib ham" data-mega="1" aria-label="Menu" aria-expanded="false" aria-controls="mega">☰</button><a class="logo" href="#home">TECH <i>STORE</i></a><button type="button" class="btn o sm ac" data-mega="1" aria-expanded="false" aria-controls="mega">☰ All Categories</button><form class="sf" id="hsf" role="search"><input id="hq" type="search" placeholder="Search ebooks, prompts, templates…" aria-label="Search products" autocomplete="off" aria-controls="sg" aria-expanded="false" value="${esc(h==="search"||h==="products"?Q.q:"")}"><button class="sb" type="submit" aria-label="Search">${ic(SI)}</button><ul class="sg" id="sg" hidden></ul></form><div class="ic"><a class="ib" href="#wishlist" aria-label="Wishlist">${ic(HP)}<b class="bd" id="wb" style="display:${wl.length?"grid":"none"}">${wl.length}</b></a><a class="ib acc" href="#account" aria-label="Sign in or account">${ic("<circle cx='12' cy='8' r='4'/><path d='M4 21c1-4 4-6 8-6s7 2 8 6'/>")}</a><a class="ib" href="#cart" aria-label="Cart">${ic("<circle cx='9' cy='20' r='1.5'/><circle cx='18' cy='20' r='1.5'/><path d='M2 3h3l2.5 12h10.5l2-8H6'/>")}<b class="bd" id="bd" style="display:${cart.length?"grid":"none"}">${cart.length}</b></a></div></div>${mega()}</header>`;
+const footer=()=>`<footer><div class="w"><div class="fc"><div><div class="logo" style="color:#fff">TECH <i>STORE</i></div><p style="font-size:14px;max-width:340px">A marketplace for e-books, AI prompts, templates, content, designs and apps. Digital products by Tech Prothoy — ebooks, prompt packs, templates, designs and services.</p></div><div><h2 class="fh">Categories</h2>${C.map(c=>`<a href="#cat-${c.s}">${c.en}</a>`).join("")}</div><div><h2 class="fh">Shop</h2><a href="#products">All Products</a><a href="#wishlist">Wishlist</a><a href="#cart">Your Cart</a><a href="#account">Account</a></div><div><h2 class="fh">Information</h2>${[["about","About"],["contact","Contact"],["faq","FAQ"],["privacy","Privacy Policy"],["terms","Terms & Conditions"],["refund","Refund Policy"]].map(l=>`<a href="#info-${l[0]}">${l[1]}</a>`).join("")}</div></div><div class="cp">© 2026 TECH STORE · by Tech Prothoy</div></div></footer>`;
+const rvs=x=>{const l=rv.filter(i=>i!==x).map(gp).slice(0,4);return l.length?`<div class="rv"><h2>Recently viewed</h2><div class="grid">${l.map(card).join("")}</div></div>`:""};
+/* Admin-managed banners: edit these arrays (or load them from the admin API later). Copy is derived from real data only. */
+const dl=S.filter(p=>disc(p.p,p.o)),mx=Math.max(0,...dl.map(p=>disc(p.p,p.o)));
+const BN=[{t:"AI Video Mastery — Now Available",d:"Create viral Reels & Shorts with AI tools: the complete 69-page practical guide.",l:"#p-1",b:"View the ebook",g:"#7957E8,#2a1a73",a:"ebooks",n:"AI Video Mastery"},{t:"AI Prompt Pack for Freelancers",d:"100 copy-paste prompts for proposals, scripts, design briefs and client work.",l:"#p-14",b:"See the pack",g:"#171725,#4b3aa8",a:"prompts",n:"AI Prompt Pack"},{t:"Free PDF Guide",d:"Get our free PDF guide through the Tech Prothoy WhatsApp channel.",l:"#p-30",b:"Get it free",g:"#C5F542,#9be31f",a:"ebooks",n:"Free PDF Guide",lm:1}];
+const BC=[{t:"AI Prompt Collections",d:"Prompts for freelancers and creators",l:"#cat-prompts",g:"#5b6cf0,#7957E8",a:"prompts"},{t:"Bangla Guides",d:"AI, freelancing and editing, in Bangla",l:"#cat-ebooks",g:"#7957E8,#3a2a8c",a:"ebooks"},{t:"Templates",d:"CV, proposals, Notion and websites",l:"#cat-templates",g:"#2b2b4a,#7957E8",a:"templates"},{t:"Free Resources",d:"Free guide and beginner articles",l:"#cat-free",g:"#9a7bff,#c05cd8",a:"free"}];
+let slT=0,slI=0,slP=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const slGo=i=>{const t=document.getElementById("tr");if(!t)return;slI=(i+BN.length)%BN.length;t.scrollTo({left:slI*t.clientWidth,behavior:"smooth"})},slUI=()=>{const t=document.getElementById("tr");if(!t)return;slI=Math.round(t.scrollLeft/t.clientWidth);document.querySelectorAll("[data-dt]").forEach(b=>b.setAttribute("aria-current",+b.dataset.dt===slI))};
+const slStart=()=>{clearInterval(slT);const t=document.getElementById("tr");if(!t)return;t.onscroll=slUI;const p=document.getElementById("slp");p.textContent=slP?"▶":"❚❚";p.setAttribute("aria-label",slP?"Play slideshow":"Pause slideshow");if(!slP)slT=setInterval(()=>{if(!document.hidden&&!t.matches(":hover")&&!t.contains(document.activeElement))slGo(slI+1)},6000)};
+const mgSet=o=>{const m=document.getElementById("mega");if(!m)return;m.hidden=!o;document.querySelectorAll("[data-mega]").forEach(b=>b.setAttribute("aria-expanded",o))};
+const sug=v=>{const w=v.toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return[];const f=s=>w.every(x=>s.toLowerCase().includes(x));return[...C.filter(c=>f(c.en)).map(c=>["#cat-"+c.s,c.en,"Category"]),...S.filter(p=>f(p.n+" "+p.d+" "+cat(p.c).en)).slice(0,5).map(p=>["#p-"+p.i,p.n,taka(p.p)])].slice(0,6)};
+const g2=g=>g.split(","),bg=g=>`linear-gradient(135deg,${g2(g)[0]},${g2(g)[1]})`,bart=b=>`<div class="ar" aria-hidden="true"><svg viewBox="0 0 400 300">${FG[b.a](b.n)}</svg></div>`;
+const promos=()=>`<section class="pm" id="promos" aria-label="Promotions"><div class="w"><div class="sl" role="region" aria-roledescription="carousel" aria-label="Promotions"><div class="tr" id="tr">${BN.map((b,i)=>`<div class="sd${b.lm?" lm":""}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${BN.length}" style="background:${bg(b.g)}"><div><h3>${b.t}</h3><p>${b.d}</p><a class="btn${b.lm?"":" l"}" href="${b.l}">${b.b}</a></div>${bart(b)}</div>`).join("")}</div><div class="sc"><button type="button" class="ib" data-sl="-1" aria-label="Previous slide">‹</button>${BN.map((_,i)=>`<button type="button" class="dt" data-dt="${i}" aria-label="Go to slide ${i+1}" aria-current="${!i}"></button>`).join("")}<button type="button" class="ib" data-sl="1" aria-label="Next slide">›</button><button type="button" class="ib" id="slp" data-slp="1" aria-label="Pause slideshow">❚❚</button></div></div><div class="pcs">${BC.map(b=>`<a class="pc" href="${b.l}" style="background:${bg(b.g)}">${bart(b)}<h3>${b.t}</h3><p>${b.d}</p></a>`).join("")}</div></div></section>`;
+const sx=(id,t,s,l,b)=>`<section class="sec" id="${id}" style="padding-top:0"><div class="w">${sh(t,s,l)}${b}</div></section>`;
+const row=p=>{const c=cat(p.c),d=disc(p.p,p.o),w=wl.includes(p.i),n=esc(p.n);return `<article class="rw"><a href="#p-${p.i}" class="cv" aria-label="${n}: view details">${d?`<span class="dc">-${d}%</span>`:""}${art(c,p.i,p.n)}</a><div class="rb"><small>${c.en}</small><h3><a href="#p-${p.i}">${n}</a></h3><p>${esc(p.d)}</p><div class="pr">${price(p)}</div></div><div class="act2"><button type="button" class="wl" data-wl="${p.i}" aria-pressed="${w}" aria-label="${w?"Remove from":"Add to"} wishlist: ${n}"><svg viewBox="0 0 24 24" aria-hidden="true">${HP}</svg></button><button class="btn sm" data-add="${p.i}">${pbtn(p)}</button><button class="btn l sm" data-buy="${p.i}">${p.p===0?"Get Free":"Buy Now"}</button></div></article>`};
+const topS=()=>{const r=S.filter(p=>p.sales>0),l=r.length?by(r,(a,b)=>b.sales-a.sales).slice(0,4):S.filter(p=>p.f).slice(4,8);return sx("topsell","Top Selling Products",r.length?"Ranked by real order data.":"Ranking starts with the first real orders. Until then, these are featured picks.",["#products","View All Products →"],`<div class="rows">${l.map(row).join("")}</div>`)};
+const recS=()=>{const cs=rv.map(gp).filter(Boolean).map(p=>p.c),l=by(S.filter(p=>!rv.includes(p.i)),(a,b)=>(cs.includes(b.c)-cs.includes(a.c))||b.f-a.f).slice(0,4);return sx("recs","Recommendations for You",cs.length?"Picked from categories you viewed in this browser.":"Popular starting points. Personal picks appear after you view products.",["#products","Browse All →"],`<div class="grid">${l.map(card).join("")}</div>`)};
+const trendS=()=>`<section class="sec" id="trending" style="padding-top:0"><div class="w"><div class="sech"><div><h2>Trending Products</h2><p class="sub">Real trend ranking starts with live views and orders. Until then: the biggest listed discounts first.</p></div><span class="ic" style="grid-area:1/2"><button type="button" class="ib" data-rl="-1" aria-label="Scroll trending products back">‹</button><button type="button" class="ib" data-rl="1" aria-label="Scroll trending products forward">›</button></span></div><div class="rail" id="rail" tabindex="0" aria-label="Trending products">${by(S,(a,b)=>disc(b.p,b.o)-disc(a.p,a.o)||b.f-a.f).map(card).join("")}</div></div></section>`;
+const bund=k=>{const ps=k.ids.map(gp);return `<article class="bn"><div class="bst">${ps.slice(0,3).map(p=>`<span class="th2">${art(cat(p.c),p.i,p.n)}</span>`).join("")}</div><h3>${k.n}</h3><p>${k.d} ${ps.length} products, listed prices add up to ${taka(ps.reduce((s,p)=>s+p.p,0))}. No bundle discount is set yet.</p><div class="row"><button type="button" class="btn sm" data-bundle="${k.s}">Add all to cart</button><a class="btn o sm" href="#col-${k.s}">View</a></div></article>`};
+const bundS=()=>sx("bundles","Product Bundles","Add every product in a collection to your cart at once.",null,`<div class="bg3">${K.map(bund).join("")}</div>`);
+const revS=()=>sx("reviews","Verified Customer Reviews","Only buyers can review.",null,`<p class="empty box">No reviews yet. Verified reviews will appear here after accounts and real purchases launch.</p>`);
+const nlS=()=>`<section class="sec" id="newsletter" style="padding-top:0"><div class="nl"><h2>Get new releases first</h2><p>Join the list for new products and offers.</p><form class="nlf" id="nlf" novalidate><label class="sr" for="nle">Email address</label><input id="nle" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" type="submit">Subscribe</button></form><p class="nlm" id="nlm" role="status"></p></div></section>`;
+const offV=()=>{const l=by(dl,(a,b)=>disc(b.p,b.o)-disc(a.p,a.o));return `<div class="w sec" style="padding-top:40px"><h1 class="t">Special Offers</h1>${smp}<p class="rc">${l.length} products with a listed original price.</p><div class="grid">${l.map(card).join("")}</div></div>`};
+const home=()=>{const nw=by(S,(a,b)=>b.t.localeCompare(a.t)).slice(0,4),bs=by(S.filter(p=>p.sales>0),(a,b)=>b.sales-a.sales).slice(0,4);return `<div class="w hero"><div class="hc"><span class="lab">✦ DIGITAL PRODUCTS MARKETPLACE</span><h1><span class="g">Digital Products.</span> <span>Smarter Possibilities.</span></h1><p>Discover premium ebooks, AI prompts, templates and creative tools.</p></div>
+<div class="stage" aria-hidden="true">${hv()}</div></div>
+${promos()}
+<section class="sec" id="featured"><div class="w">${smp}${sh("Featured Products","Discover carefully selected digital products made to help you do more.",["#products","View All Products →"])}<div class="grid">${S.filter(p=>p.f).slice(0,4).map(card).join("")}</div></div></section>
+${topS()}
+<section class="sec" id="categories" style="padding-top:0"><div class="w">${sh("Explore Categories","Eight collections, one marketplace.")}<div class="grid cg">${C.map((c,i)=>`<a href="#cat-${c.s}" class="cat" style="background:linear-gradient(145deg,${c.f},${c.t})"><span class="n">0${i+1}</span><div class="ar"><svg viewBox="0 0 400 300" aria-hidden="true">${FG[c.s](S.find(p=>p.c===c.s)?.n)}</svg></div><small>${c.bn} · ${S.filter(p=>p.c===c.s).length} products</small><h3>${c.en}</h3><p>${c.d}</p><b>Explore →</b></a>`).join("")}</div></div></section>
+${recS()}
+<section class="sec" style="padding-top:0"><div class="w">${sh("New Arrivals","The newest products, sorted by listing date.")}<div class="grid">${nw.map(card).join("")}</div></div></section>
+${trendS()}
+<section class="sec" style="padding-top:0"><div class="w">${sh("Special Collections","Products grouped by goal. No bundle pricing is set yet.")}<div class="grid cg" style="grid-template-columns:repeat(2,1fr)">${K.map(k=>`<a class="tile" href="#col-${k.s}" style="background:linear-gradient(145deg,${k.g.split(",")[0]},${k.g.split(",")[1]})"><h3>${k.n}</h3><p>${k.d}</p><b style="font-size:13px">${k.ids.length} products →</b></a>`).join("")}</div>${rvs(0)}</div></section>
+${bundS()}
+<section class="dark" aria-labelledby="ap"><h2 id="ap">WHY CHOOSE <span style="color:var(--li)">TECH STORE</span></h2><div class="cols">${W.map(f=>`<div><div class="ico">${ic(f[2])}</div><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join("")}</div></section>
+${revS()}
+<section class="sec"><div class="w faq" style="max-width:820px">${sh("Frequent Questions","Honest answers about ordering and delivery.",["#info-faq","All FAQs →"])}${FQ.slice(0,3).map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("")}</div></section>${nlS()}`};
+const catV=c=>{const it=S.filter(p=>p.c===c.s);return `<div class="w sec" style="padding-top:0"><div class="ban" style="background:linear-gradient(145deg,${c.f},${c.t})"><small>${c.bn}</small><h1>${c.en}</h1><p>${c.d}</p><div class="ar"><svg viewBox="0 0 400 300" aria-hidden="true">${FG[c.s](it[0]&&it[0].n)}</svg></div></div><h2 style="margin-top:40px">Products</h2>${it.length?`<div class="grid">${it.map(card).join("")}</div>`:none("No products in this category yet.")}</div>`};
+const colV=k=>`<div class="w sec" style="padding-top:32px"><div class="ban" style="background:linear-gradient(145deg,${k.g.split(",")[0]},${k.g.split(",")[1]})"><h1>${k.n}</h1><p>${k.d}</p></div><div class="grid" style="margin-top:32px">${k.ids.map(gp).map(card).join("")}</div></div>`;
+/* Discovery: price presets are exclusive/inclusive exactly as labelled; custom min/max are inclusive. */
+const PRE={u:"Under ৳300",m:"৳300–500",o:"Over ৳500"},prng=()=>{const a=Q.min.trim(),b=Q.max.trim(),lo=a===""?null:Number(a),hi=b===""?null:Number(b);let bad="";if((lo!==null&&!(lo>=0))||(hi!==null&&!(hi>=0)))bad="Prices must be zero or more.";else if(lo!==null&&hi!==null&&lo>hi)bad="Minimum price cannot be higher than maximum price.";return{lo,hi,bad}};
+const inR=p=>{if(Q.pm==="u")return p.p<300;if(Q.pm==="m")return p.p>=300&&p.p<=500;if(Q.pm==="o")return p.p>500;const r=prng();return(r.lo===null||p.p>=r.lo)&&(r.hi===null||p.p<=r.hi)};
+const flt=()=>{if(!Q.pm&&prng().bad)return null;const w=Q.q.toLowerCase().split(/\s+/).filter(Boolean);return by(S.filter(p=>(!Q.c||p.c===Q.c)&&inR(p)&&w.every(x=>(p.n+" "+p.d+" "+cat(p.c).en).toLowerCase().includes(x))),{new:(a,b)=>b.t.localeCompare(a.t),lo:(a,b)=>a.p-b.p,hi:(a,b)=>b.p-a.p,feat:(a,b)=>b.f-a.f}[Q.s])};
+const fsum=()=>{const r=prng(),a=[];if(Q.c)a.push("Category: "+cat(Q.c).en);if(Q.pm)a.push("Price: "+PRE[Q.pm]);else if(Q.min.trim()||Q.max.trim())a.push("Price: ৳"+(Q.min.trim()||"0")+" to "+(Q.max.trim()?"৳"+Q.max.trim():"any"));if(Q.q.trim())a.push("Search: “"+Q.q.trim()+"”");return a.join(" · ")};
+const rct=()=>{const l=flt();return l===null?"Price range is invalid. Results are hidden.":l.length+" product"+(l.length===1?"":"s")};
+const list=()=>{const l=flt();if(l===null)return `<p class="empty box">Fix the price range above to see results.</p>`;return `${l.length?`<div class="grid">${l.slice(0,Q.n).map(card).join("")}</div>`:`<p class="empty">No products match. Clear a filter or browse: ${C.map(c=>`<a href="#cat-${c.s}" style="color:var(--pu);font-weight:700;display:inline-block;min-height:44px;margin-right:12px">${c.en}</a>`).join("")}</p>`}${l.length>Q.n?`<p style="text-align:center;margin-top:28px"><button class="btn o" data-more="1">Load More (${l.length-Q.n} left)</button></p>`:""}`};
+const prods=sr=>{const bad=Q.pm?"":prng().bad;return `<div class="w sec" style="padding-top:40px">${smp}<h1 class="t">${sr?"Search":"All Products"}</h1><form class="tools" role="search"><input class="q" id="q" type="search" placeholder="Search title, description, category…" aria-label="Search products" value="${esc(Q.q)}"><select id="so" aria-label="Sort">${[["new","Newest"],["lo","Price: low to high"],["hi","Price: high to low"],["feat","Featured"]].map(o=>`<option value="${o[0]}" ${Q.s===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></form><div class="tools pf" role="group" aria-label="Custom price range"><input id="pmin" type="number" min="0" inputmode="numeric" placeholder="Min ৳" aria-label="Minimum price" value="${esc(Q.min)}"><input id="pmax" type="number" min="0" inputmode="numeric" placeholder="Max ৳" aria-label="Maximum price" value="${esc(Q.max)}"></div><div class="fil" id="pf" role="group" aria-label="Quick price ranges">${[["Any price",""],...Object.entries(PRE).map(e=>[e[1],e[0]])].map(r=>{const on=r[1]===Q.pm&&(r[1]||(!Q.min&&!Q.max));return `<button type="button" data-pr="${r[1]}" class="${on?"on":""}" aria-pressed="${!!on}">${r[0]}</button>`}).join("")}</div><div class="fil" id="fc" role="group" aria-label="Category"><button type="button" data-fc="" class="${Q.c?"":"on"}" aria-pressed="${!Q.c}">All</button>${C.map(c=>`<button type="button" data-fc="${c.s}" class="${Q.c===c.s?"on":""}" aria-pressed="${Q.c===c.s}">${c.en}</button>`).join("")}</div><p class="perr" id="pe" role="alert" ${bad?"":"hidden"}>${bad}</p><p class="rc"><span id="rc" role="status">${esc(rct())}</span> <span id="fsum">${esc(fsum())}</span><button type="button" class="rm cl" data-clear="1">Clear all filters</button></p><div id="pg">${list()}</div>${rvs(0)}</div>`};
+const wlv=()=>`<div class="w sec" style="padding-top:40px"><h1 class="t">Wishlist</h1>${wl.length?`<p class="rc">Saved in this browser only. Syncing to your account comes with sign-in.</p><div class="grid">${wl.map(gp).map(card).join("")}</div>`:`<p class="empty">Nothing saved yet. Tap the heart on any product. <a href="#products" style="color:var(--pu);font-weight:700">Browse products</a></p>`}</div>`;
+const prod=p=>{const c=cat(p.c),d=disc(p.p,p.o),w=wl.includes(p.i),M=media(p),bn=inK(p),n=esc(p.n),rel=S.filter(y=>y.i!==p.i).sort((a,b)=>(b.c===p.c)-(a.c===p.c)).slice(0,4),v=x=>x?esc(x):ND,sp=[["Format",esc(p.fmt)],["File size",v(p.sz)],["Language",esc(p.lang)],["Version",v(p.ver)],["Compatibility",esc(p.compat)],["Licence",v(p.lic)],["Update policy",v(p.upd)],["Category",c.en],["Listing date",p.t]];
+return `<div class="w pd"><div class="gal" id="gal" data-p="${p.i}"><div class="big" id="bigart">${big(p,"cover")}</div><p class="gc" id="gcap">Cover</p><div class="th" role="group" aria-label="Product preview images" style="grid-template-columns:repeat(${M.length},1fr)">${M.map((m,k)=>`<button type="button" data-th="${k}" aria-pressed="${!k}" aria-label="${m.l} view">${real(p,m.k)||m.k==="cover"?mk(p,m.k):`<span class="tt">${m.l}</span>`}</button>`).join("")}</div></div><div><span class="lab">${c.en.toUpperCase()}</span><h1>${n}</h1><p style="color:var(--mu)">${esc(p.d)}</p><div class="pr">${price(p)}${d?`<span class="dc" style="position:static">-${d}%</span>`:""}</div>${d?`<p class="sv">You save ${taka(p.o-p.p)} compared with the listed original price.</p>`:""}<div class="meta"><div>Format<b>${esc(p.fmt)}</b></div><div>File size<b>${v(p.sz)}</b></div><div>Version<b>${v(p.ver)}</b></div></div><div class="row"><button class="btn l" data-buy="${p.i}">${p.p===0?"Get Free":"Buy Now"}</button><button class="btn o" data-add="${p.i}">${pbtn(p)}</button><button type="button" class="btn o" data-wl="${p.i}" aria-pressed="${w}">${w?"Saved ✓":"♡ Save"}</button></div><p class="cpn" style="margin-top:12px">Secure checkout and instant delivery are handled by Gumroad.</p></div></div>
+<div class="w pdx"><div><h2>Description</h2><h3>Overview</h3><p>${esc(p.d)}</p><h3>Key features</h3><ul class="ck">${p.ft.map(q=>`<li>${esc(q)}</li>`).join("")}</ul><h3>What's included</h3><ul class="ck">${p.inc.map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div><div><h2>Specifications</h2><div class="note">Specifications are stated exactly as supplied with this product.</div><table class="spec"><caption class="sr">Specifications for ${n}</caption>${sp.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table></div></div>
+<section class="w pv" aria-labelledby="pvh"><h2 id="pvh">Preview</h2><div class="note">Preview artwork generated for this product from its details.</div><div class="pvg">${M.map(m=>`<figure><div class="big sm">${big(p,m.k)}</div><figcaption>${m.l}</figcaption></figure>`).join("")}</div></section>
+<section class="sec"><div class="w">${bn.length?`<h2>Recommended bundles</h2><div class="grid cg" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:40px">${bn.map(k=>`<a class="tile" href="#col-${k.s}" style="background:linear-gradient(145deg,${k.g.split(",")[0]},${k.g.split(",")[1]})"><h3>${k.n}</h3><p>${k.ids.length} products, grouped by theme. No bundle price is set yet.</p><b style="font-size:13px">View collection →</b></a>`).join("")}</div>`:""}<h2>Related products</h2><div class="grid">${rel.map(card).join("")}</div><h2 style="margin-top:40px">Reviews</h2>${none("No reviews yet for this product.")}${rvs(p.i)}</div></section>`};
+const item=p=>`<div class="ci"><div class="cth">${art(cat(p.c),p.i,p.n)}</div><div class="cinfo"><h3><a href="#p-${p.i}">${esc(p.n)}</a></h3><small>${cat(p.c).en} · Digital product</small></div><b>${taka(p.p)}</b><button type="button" class="rm" data-rm="${p.i}" aria-label="Remove ${esc(p.n)} from cart">Remove</button></div>`,trow=(l,v,x)=>`<div class="pr" style="justify-content:space-between${x||""}"><span>${l}</span><span>${v}</span></div>`;
+const cartV=()=>{const T=tot();return `<div class="w sec" style="padding-top:40px;max-width:780px"><h1 class="t">Your Cart</h1>${cart.length?`<p class="rc">${cart.length} digital item${cart.length>1?"s":""}. No shipping and no quantity needed; each product can be added once.</p>${cart.map(gp).map(item).join("")}<div class="tools" style="margin-top:20px"><label class="sr" for="cpi">Coupon code</label><input class="q" id="cpi" placeholder="Coupon code" autocomplete="off" value="${esc(cp)}" style="margin:0"><button type="button" class="btn o sm" data-cp="1">Apply</button>${T.c.ok?`<button type="button" class="btn o sm" data-cprm="1">Remove</button>`:""}</div><p class="cpn">Coupon codes are applied on Gumroad at checkout.</p>${cp&&!T.c.ok?`<p class="perr" role="alert">${esc(T.c.err)}</p>`:""}${trow("Subtotal",taka(T.s))}${T.d?trow("Coupon discount ("+esc(cp)+")","-"+taka(T.d)):""}${trow("Total",taka(T.t),";margin:12px 0 20px")}<div class="row"><a class="btn o" href="#products">Continue shopping</a><a class="btn" href="#checkout">Checkout →</a></div>`:`<p class="empty">Your cart is empty. <a href="#products" style="color:var(--pu);font-weight:700">Browse products</a></p>`}</div>`};
+const fm=(fs,b)=>`<form class="fm" novalidate>${fs.map(f=>`<label class="lbl" for="f-${f[3]}">${f[0]}</label><input id="f-${f[3]}" type="${f[1]}" autocomplete="${f[2]}">`).join("")}<button class="btn" type="button" disabled>${b} (unavailable in preview)</button></form>`;
+const chk=()=>{const T=tot();return `<div class="w sec" style="padding-top:40px;max-width:780px"><h1 class="t">Checkout</h1>${cart.length?`<div class="note">Final checkout and payment happen securely on Gumroad — use Buy Now on any product to complete your purchase there.</div>${cart.map(gp).map(p=>trow(esc(p.n),taka(p.p))).join("")}${T.d?trow("Coupon discount","-"+taka(T.d)):""}${trow("Total",taka(T.t),";margin:8px 0 18px")}${fm([["Full name","text","name","n"],["Email for your receipt","email","email","e"],["Phone (bKash / Nagad)","tel","tel","t"]],"Place order")}<p class="cpn" style="margin-top:12px">Payment is completed securely on Gumroad.</p>`:`<p class="empty">Your cart is empty. <a href="#products" style="color:var(--pu);font-weight:700">Browse products</a></p>`}</div>`};
+const nf=t=>`<div class="w sec" style="padding-top:60px;text-align:center"><h1 class="t">${t}</h1><p class="sub" style="margin:0 auto 24px">The page you are looking for does not exist or has been moved.</p><a class="btn l" href="#products">Browse products</a></div>`;
+const ACV=["account-register","account-forgot","account-orders","account-library"],ATAB=[["account","Log in"],["account-register","Register"],["account-forgot","Forgot password"],["account-orders","Order history"],["account-library","My Digital Library"]];
+const acct=h=>{const B={account:fm([["Email","email","email","le"],["Password","password","current-password","lp"]],"Log in"),"account-register":fm([["Name","text","name","rn"],["Email","email","email","re"],["Password","password","new-password","rp"]],"Create account"),"account-forgot":fm([["Email","email","email","fe"]],"Send reset link"),"account-orders":none("No orders. Order history will list real orders after checkout and accounts launch (Phase 3)."),"account-library":none("Purchased files and secure downloads will appear here after accounts and verified payments launch (Phase 3). Nothing is available in this preview.")}[h];return `<div class="w sec" style="padding-top:40px;max-width:640px"><h1 class="t">Account</h1><div class="note">Preview only. Sign-in, order history, library and downloads need the backend (next phase) and are not connected.</div><nav class="fil" aria-label="Account sections">${ATAB.map(t=>`<a href="#${t[0]}" class="${t[0]===h?"on":""}"${t[0]===h?' aria-current="page"':""}>${t[1]}</a>`).join("")}</nav>${B}</div>`};
+const info=k=>{if(k==="faq")return `<div class="w sec faq" style="padding-top:40px;max-width:820px"><h1 class="t">FAQ</h1><div class="note">Honest answers about ordering, payment and delivery.</div>${FQ.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("")}</div>`;const i=INFO[k],pl=typeof i[2]==="string"?i[2].split("|"):[];return `<div class="w sec" style="padding-top:40px;max-width:760px"><h1 class="t">${i[0]}</h1>${pl.length?`<div class="note">Draft placeholder. This is not an approved policy and has no legal effect. It must be written and reviewed before launch.</div><h2 style="font-size:20px;text-transform:none">Planned sections</h2><ul class="ck">${pl.map(x=>`<li>${x}</li>`).join("")}</ul>`:`<div class="note">${i[1]}</div>`}</div>`};
+function render(){const h=location.hash.slice(1)||"home",pm=/^p-(\d+)$/.exec(h),pid=pm&&gp(+pm[1]),km=K.find(k=>"col-"+k.s===h);let b;
+if(h.startsWith("cat-")&&cat(h.slice(4)))b=catV(cat(h.slice(4)));else if(pid)b=prod(pid);else if(km)b=colV(km);else if(h==="products"||h==="search")b=prods(h==="search");else if(h==="offers")b=offV();else if(h==="wishlist")b=wlv();else if(h==="cart")b=cartV();else if(h==="checkout")b=chk();else if(h==="account"||ACV.includes(h))b=acct(h);else if(h.startsWith("info-")&&(h==="info-faq"||Object.hasOwn(INFO,h.slice(5))))b=info(h.slice(5));else if(["home","featured","categories","bundles"].includes(h))b=home();else b=nf(pm?"Product not found":"Page not found");if(pid){rv=[pid.i,...rv.filter(x=>x!==pid.i)].slice(0,8);save()}
+document.getElementById("app").innerHTML='<a class="skip" href="#home" data-skip="1">Skip to main content</a>'+header(h)+'<main id="main" tabindex="-1">'+b+"</main>"+footer();
+slStart();
+if(["categories","featured","bundles"].includes(h))document.getElementById(h).scrollIntoView();
+if((h==="products"||h==="search")&&fs){document.getElementById("q").focus();fs=0}else if(nv)document.getElementById("main").focus({preventScroll:true});nv=1;document.title=(pid?pid.n+" · ":"")+"TECH STORE — Premium Digital Products"}
+const rl=()=>{const bad=Q.pm?"":prng().bad,pe=document.getElementById("pe");pe.textContent=bad;pe.hidden=!bad;document.getElementById("pg").innerHTML=list();document.getElementById("rc").textContent=rct();document.getElementById("fsum").textContent=fsum();document.querySelectorAll("[data-fc]").forEach(b=>{const on=b.dataset.fc===Q.c;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});document.querySelectorAll("[data-pr]").forEach(b=>{const on=b.dataset.pr===Q.pm&&(b.dataset.pr||(!Q.min&&!Q.max));b.classList.toggle("on",on);b.setAttribute("aria-pressed",!!on)})},bump=()=>{save();[["bd",cart],["wb",wl]].forEach(([k,a])=>{const b=document.getElementById(k);b.style.display=a.length?"grid":"none";b.textContent=a.length})};
+addEventListener("hashchange",()=>{render();if(!["#categories","#featured","#bundles"].includes(location.hash))scrollTo(0,0)});
+addEventListener("submit",e=>{e.preventDefault();const f=e.target.id;if(f==="hsf"){Q.q=document.getElementById("hq").value.trim().slice(0,80);Q.c="";Q.n=8;if(location.hash==="#search")render();else location.hash="search"}
+if(f==="nlf"){const v=document.getElementById("nle").value.trim(),m=document.getElementById("nlm");m.textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?"Preview only: nothing was saved or sent. Newsletter signup arrives with the backend.":"Enter a valid email address."}});
+addEventListener("click",e=>{const sg=document.getElementById("sg");if(sg&&!e.target.closest(".sf"))sg.hidden=true;const mg=document.getElementById("mega");if(mg&&!mg.hidden&&(!e.target.closest(".mega,[data-mega]")||e.target.closest(".mega a")))mgSet(false);if(e.target.closest("[data-skip]")){e.preventDefault();document.getElementById("main").focus();return}const t=e.target.closest("[data-add],[data-buy],[data-rm],[data-s],[data-fc],[data-more],[data-cp],[data-cprm],[data-wl],[data-th],[data-pr],[data-clear],[data-mega],[data-sl],[data-dt],[data-slp],[data-rl],[data-bundle]");if(!t)return;const d=t.dataset;
+if(d.s)fs=1;
+if(d.mega!==undefined)mgSet(document.getElementById("mega").hidden);
+if(d.sl)slGo(slI+Number(d.sl));if(d.dt!==undefined)slGo(+d.dt);if(d.slp){slP=!slP;slStart()}
+if(d.rl)document.getElementById("rail").scrollBy({left:Number(d.rl)*290,behavior:"smooth"});
+if(d.bundle){const k=K.find(x=>x.s===d.bundle);if(!k)return;k.ids.forEach(i=>{if(!cart.includes(i))cart.push(i)});bump();k.ids.forEach(i=>document.querySelectorAll(`[data-add="${i}"]`).forEach(b=>b.textContent="In Cart ✓"));t.textContent="Added ✓";live(k.n+" added to cart")}
+if(d.buy){const i=num(d.buy);if(i===null)return;const p=gp(i);if(p&&p.lk){window.open(p.lk,"_blank","noopener");live(p.n+": opening the product link in a new tab")}else if(p){if(!cart.includes(i))cart.push(i);bump();location.hash="checkout"}}
+if(d.add){const i=num(d.add);if(i===null)return;const had=cart.includes(i);if(!had)cart.push(i);bump();document.querySelectorAll(`[data-add="${i}"]`).forEach(b=>b.textContent="In Cart ✓");live(gp(i).n+(had?" is already in your cart":" added to cart"))}
+if(d.rm!==undefined){const i=num(d.rm);if(i===null)return;cart=cart.filter(x=>x!==i);bump();render();live(gp(i).n+" removed from cart")}
+if(d.fc!==undefined){Q.c=C.some(c=>c.s===d.fc)?d.fc:"";Q.n=8;rl()}
+if(d.clear){Q={q:"",c:"",pm:"",min:"",max:"",s:"new",n:8};render();return}
+if(d.pr!==undefined){Q.pm=PRE[d.pr]?d.pr:"";Q.min=Q.max="";Q.n=8;document.getElementById("pmin").value="";document.getElementById("pmax").value="";rl()}
+if(d.wl){const i=num(d.wl);if(i===null)return;const on=!wl.includes(i);wl=on?[...wl,i]:wl.filter(x=>x!==i);bump();live(gp(i).n+(on?" saved to wishlist":" removed from wishlist"));if(location.hash==="#wishlist")render();else document.querySelectorAll(`[data-wl="${i}"]`).forEach(b=>{b.setAttribute("aria-pressed",on);if(b.classList.contains("btn"))b.textContent=on?"Saved ✓":"♡ Save";else b.setAttribute("aria-label",b.getAttribute("aria-label").replace(/^(Add to|Remove from)/,on?"Remove from":"Add to"))})}
+if(d.th!==undefined){const g=document.getElementById("gal"),p=gp(+g.dataset.p),m=p&&media(p)[+d.th];if(!m)return;document.getElementById("bigart").innerHTML=big(p,m.k);document.getElementById("gcap").textContent=m.l;g.querySelectorAll("[data-th]").forEach(b=>b.setAttribute("aria-pressed",b===t))}
+if(d.more){const o=Q.n;Q.n+=8;rl();const a=document.querySelectorAll("#pg .card h3 a")[o];if(a)a.focus()}
+if(d.cp){cp=document.getElementById("cpi").value.trim().toUpperCase().slice(0,40);render();document.getElementById("cpi").focus()}
+if(d.cprm){cp="";render()}});
+addEventListener("input",e=>{if(e.target.id==="hq"){const v=e.target.value.slice(0,80),r=sug(v),s=document.getElementById("sg");s.innerHTML=v.trim()?r.map(x=>`<li><a href="${x[0]}">${esc(x[1])}<small>${esc(x[2])}</small></a></li>`).join("")+`<li><button type="submit" class="sa">See all results for “${esc(v.trim())}”</button></li>`:"";s.hidden=!v.trim();e.target.setAttribute("aria-expanded",!s.hidden)}if(e.target.id==="q"){Q.q=e.target.value.slice(0,80);Q.n=8;rl()}if(e.target.id==="pmin"||e.target.id==="pmax"){Q.min=document.getElementById("pmin").value;Q.max=document.getElementById("pmax").value;Q.pm="";Q.n=8;rl()}});
+addEventListener("change",e=>{if(e.target.id==="so"){Q.s=["new","lo","hi","feat"].includes(e.target.value)?e.target.value:"new";rl()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){const m=document.getElementById("mega"),sg=document.getElementById("sg");if(sg)sg.hidden=true;if(m&&!m.hidden){mgSet(false);const h=document.querySelector("[data-mega]:not([hidden])");h&&h.offsetParent&&h.focus()}}
+const t=e.target.closest&&e.target.closest("[data-th]");if(t&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){const b=[...t.parentNode.children],n=b[(b.indexOf(t)+(e.key==="ArrowRight"?1:b.length-1))%b.length];n.focus();n.click();e.preventDefault()}});
+render();
+</script></body></html>
