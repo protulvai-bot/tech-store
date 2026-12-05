@@ -186,9 +186,22 @@ footer .logo i{color:#C5F542}
 .fl a{font-size:14px;font-weight:600;display:inline-flex;align-items:center;min-height:36px}
 .fl a:hover{color:#C5F542}
 footer .cp{border-top:1px solid rgba(255,255,255,.16);margin-top:20px;padding-top:14px}
+.mov{position:fixed;inset:0;background:rgba(10,5,40,.62);display:flex;align-items:center;justify-content:center;padding:16px;z-index:200}
+.mov[hidden]{display:none}
+.mbox{background:#fff;border-radius:18px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:24px;position:relative;box-shadow:var(--sh)}
+.mbox h2{margin:0 44px 4px 0;font-size:20px}
+.mbox .mpr{font-size:22px;font-weight:800;color:var(--pu);margin:0 0 14px}
+.mx{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--bd);background:#fff;font-size:16px;font-weight:700;color:var(--tx);cursor:pointer;line-height:1}
+.mx:hover{border-color:var(--pu);color:var(--pu)}
+.mopt{border:1px solid var(--bd);border-radius:18px;padding:20px;margin-bottom:16px}
+.mopt h3{margin:0 0 8px;font-size:18px}
+.mopt .num{font-size:28px;font-weight:800;color:var(--pu);margin:0}
+.mopt ol{margin:0 0 16px;padding-left:20px;line-height:1.6}
+.mopt p.d{color:var(--mu);margin:0 0 12px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ece7ff"/></linearGradient><linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9a7bff"/><stop offset="1" stop-color="#4a2fb8"/></linearGradient></defs></svg>
 <div id="app"></div><div id="live" class="sr" role="status" aria-live="polite"></div>
+<div class="mov" id="paym" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="payt"><button type="button" class="mx" data-payx="1" aria-label="Close payment options">✕</button><h2 id="payt"></h2><p class="mpr" id="payp"></p><div class="mopt"><h3>Option 1 — Manual Payment (Nagad)</h3><p class="d">Send Money to our Nagad number, then confirm your order.</p><p class="num">01795480496</p><p class="cpn" style="margin:2px 0 12px">Nagad — Personal</p><ol><li id="paystep1"></li><li>Keep your Transaction ID.</li><li>Tap the confirm button below and send us your Transaction ID + product name on our Facebook Page — we will verify and deliver your product.</li></ol><a class="btn" href="https://www.facebook.com/TechProthoy" target="_blank" rel="noopener">Confirm Order on Facebook Page</a></div><div class="mopt" style="margin-bottom:0"><h3>Option 2 — Direct Payment (Gumroad)</h3><p class="d">Pay instantly with an international card on Gumroad and get your download right away.</p><a class="btn l" id="payg" href="#" target="_blank" rel="noopener">Pay on Gumroad</a></div></div></div>
 <script>
 const C=[
 {s:"ebooks",en:"E-books & Guides",bn:"ইবুক ও গাইড",d:"Educational PDFs, practical guides, business e-books and learning resources.",f:"#7957E8",t:"#3a2a8c"},
@@ -346,13 +359,14 @@ const rl=()=>{const bad=Q.pm?"":prng().bad,pe=document.getElementById("pe");pe.t
 addEventListener("hashchange",()=>{render();if(!["#categories","#featured","#bundles"].includes(location.hash))scrollTo(0,0)});
 addEventListener("submit",e=>{e.preventDefault();const f=e.target.id;if(f==="hsf"){Q.q=document.getElementById("hq").value.trim().slice(0,80);Q.c="";Q.n=8;if(location.hash==="#search")render();else location.hash="search"}
 if(f==="nlf"){const v=document.getElementById("nle").value.trim(),m=document.getElementById("nlm");m.textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?"Preview only: nothing was saved or sent. Newsletter signup arrives with the backend.":"Enter a valid email address."}});
-addEventListener("click",e=>{const sg=document.getElementById("sg");if(sg&&!e.target.closest(".sf"))sg.hidden=true;const mg=document.getElementById("mega");if(mg&&!mg.hidden&&(!e.target.closest(".mega,[data-mega]")||e.target.closest(".mega a")))mgSet(false);if(e.target.closest("[data-skip]")){e.preventDefault();document.getElementById("main").focus();return}const t=e.target.closest("[data-add],[data-buy],[data-rm],[data-s],[data-fc],[data-more],[data-cp],[data-cprm],[data-wl],[data-th],[data-pr],[data-clear],[data-mega],[data-sl],[data-dt],[data-slp],[data-rl],[data-bundle]");if(!t)return;const d=t.dataset;
+addEventListener("click",e=>{if(e.target.id==="paym"){payClose();return}const sg=document.getElementById("sg");if(sg&&!e.target.closest(".sf"))sg.hidden=true;const mg=document.getElementById("mega");if(mg&&!mg.hidden&&(!e.target.closest(".mega,[data-mega]")||e.target.closest(".mega a")))mgSet(false);if(e.target.closest("[data-skip]")){e.preventDefault();document.getElementById("main").focus();return}const t=e.target.closest("[data-add],[data-buy],[data-rm],[data-s],[data-fc],[data-more],[data-cp],[data-cprm],[data-wl],[data-th],[data-pr],[data-clear],[data-mega],[data-sl],[data-dt],[data-slp],[data-rl],[data-bundle],[data-payx]");if(!t)return;const d=t.dataset;
 if(d.s)fs=1;
 if(d.mega!==undefined)mgSet(document.getElementById("mega").hidden);
 if(d.sl)slGo(slI+Number(d.sl));if(d.dt!==undefined)slGo(+d.dt);if(d.slp){slP=!slP;slStart()}
 if(d.rl)document.getElementById("rail").scrollBy({left:Number(d.rl)*290,behavior:"smooth"});
+if(d.payx!==undefined)payClose();
 if(d.bundle){const k=K.find(x=>x.s===d.bundle);if(!k)return;k.ids.forEach(i=>{if(!cart.includes(i))cart.push(i)});bump();k.ids.forEach(i=>document.querySelectorAll(`[data-add="${i}"]`).forEach(b=>b.textContent="In Cart ✓"));t.textContent="Added ✓";live(k.n+" added to cart")}
-if(d.buy){const i=num(d.buy);if(i===null)return;const p=gp(i);if(p&&p.lk){window.open(p.lk,"_blank","noopener");live(p.n+": opening the product link in a new tab")}else if(p){if(!cart.includes(i))cart.push(i);bump();location.hash="checkout"}}
+if(d.buy){const i=num(d.buy);if(i===null)return;const p=gp(i);if(p&&p.p>0&&p.lk){payOpen(p)}else if(p&&p.lk){window.open(p.lk,"_blank","noopener");live(p.n+": opening the product link in a new tab")}else if(p){if(!cart.includes(i))cart.push(i);bump();location.hash="checkout"}}
 if(d.add){const i=num(d.add);if(i===null)return;const had=cart.includes(i);if(!had)cart.push(i);bump();document.querySelectorAll(`[data-add="${i}"]`).forEach(b=>b.textContent="In Cart ✓");live(gp(i).n+(had?" is already in your cart":" added to cart"))}
 if(d.rm!==undefined){const i=num(d.rm);if(i===null)return;cart=cart.filter(x=>x!==i);bump();render();live(gp(i).n+" removed from cart")}
 if(d.fc!==undefined){Q.c=C.some(c=>c.s===d.fc)?d.fc:"";Q.n=8;rl()}
@@ -365,7 +379,9 @@ if(d.cp){cp=document.getElementById("cpi").value.trim().toUpperCase().slice(0,40
 if(d.cprm){cp="";render()}});
 addEventListener("input",e=>{if(e.target.id==="hq"){const v=e.target.value.slice(0,80),r=sug(v),s=document.getElementById("sg");s.innerHTML=v.trim()?r.map(x=>`<li><a href="${x[0]}">${esc(x[1])}<small>${esc(x[2])}</small></a></li>`).join("")+`<li><button type="submit" class="sa">See all results for “${esc(v.trim())}”</button></li>`:"";s.hidden=!v.trim();e.target.setAttribute("aria-expanded",!s.hidden)}if(e.target.id==="q"){Q.q=e.target.value.slice(0,80);Q.n=8;rl()}if(e.target.id==="pmin"||e.target.id==="pmax"){Q.min=document.getElementById("pmin").value;Q.max=document.getElementById("pmax").value;Q.pm="";Q.n=8;rl()}});
 addEventListener("change",e=>{if(e.target.id==="so"){Q.s=["new","lo","hi","feat"].includes(e.target.value)?e.target.value:"new";rl()}});
-addEventListener("keydown",e=>{if(e.key==="Escape"){const m=document.getElementById("mega"),sg=document.getElementById("sg");if(sg)sg.hidden=true;if(m&&!m.hidden){mgSet(false);const h=document.querySelector("[data-mega]:not([hidden])");h&&h.offsetParent&&h.focus()}}
+addEventListener("keydown",e=>{if(e.key==="Escape"){const pm=document.getElementById("paym");if(pm&&!pm.hidden){payClose();return}const m=document.getElementById("mega"),sg=document.getElementById("sg");if(sg)sg.hidden=true;if(m&&!m.hidden){mgSet(false);const h=document.querySelector("[data-mega]:not([hidden])");h&&h.offsetParent&&h.focus()}}
 const t=e.target.closest&&e.target.closest("[data-th]");if(t&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){const b=[...t.parentNode.children],n=b[(b.indexOf(t)+(e.key==="ArrowRight"?1:b.length-1))%b.length];n.focus();n.click();e.preventDefault()}});
+const payOpen=p=>{document.getElementById("payt").textContent=p.n;document.getElementById("payp").textContent=taka(p.p);document.getElementById("paystep1").textContent="Send Money "+taka(p.p)+" to the Nagad number above.";document.getElementById("payg").href=p.lk;const m=document.getElementById("paym");m.hidden=false;const x=m.querySelector(".mx");if(x)x.focus();live(p.n+": choose a payment option")};
+const payClose=()=>{document.getElementById("paym").hidden=true};
 render();
 </script></body></html>
