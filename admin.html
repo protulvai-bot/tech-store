@@ -1,0 +1,393 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tech Store — Admin</title><meta name="robots" content="noindex, nofollow">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<style>
+:root{--bg:#0f0f16;--panel:#171725;--panel2:#1e1e30;--bd:#2d2d45;--tx:#eceaf6;--mu:#9a9bb0;--pu:#7957E8;--pu2:#5b3fd0;--li:#C5F542;--red:#ff6b81;--amber:#ffd166}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--li)}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;width:100%;padding:11px 14px;border:1.5px solid var(--bd);border-radius:12px;background:#12121e;color:var(--tx);margin-bottom:12px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pu)}
+textarea{min-height:74px;resize:vertical}
+label{display:block;font-weight:600;font-size:13px;margin:0 0 6px;color:var(--mu)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 22px;font-weight:700;font-size:14px;background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;transition:.2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.l{background:var(--li);color:#11121A}
+.btn.o{background:transparent;border:1.5px solid var(--bd);color:var(--tx)}
+.btn.danger{background:transparent;border:1.5px solid var(--red);color:var(--red)}
+.btn.sm{padding:7px 14px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+.login{max-width:420px;margin:10vh auto 0;background:var(--panel);border:1px solid var(--bd);border-radius:22px;padding:32px}
+.login h1{font-size:24px;margin:0 0 4px}.login p{color:var(--mu);margin:0 0 20px}
+.logo{font-weight:800;letter-spacing:.08em}.logo i{font-style:normal;color:var(--pu)}
+.err{color:var(--red);font-weight:600;min-height:22px;margin:4px 0 10px}
+header.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 0 6px}
+header.top .sp{flex:1}
+.who{color:var(--mu);font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
+.tabs button{border:1.5px solid var(--bd);background:var(--panel);color:var(--tx);border-radius:999px;padding:9px 20px;font-weight:700}
+.tabs button.on{background:var(--pu);border-color:var(--pu);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.card{background:var(--panel);border:1px solid var(--bd);border-radius:18px;padding:20px}
+.card small{color:var(--mu);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.card b{display:block;font-size:34px;margin-top:6px}
+.card .sub{color:var(--mu);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--bd);border-radius:18px;padding:22px;margin-bottom:22px}
+.panel h2{margin:0 0 14px;font-size:19px}
+.note{color:var(--mu);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+td select{width:auto;margin:0;padding:6px 10px}
+.tblwrap{overflow-x:auto}
+.top10{margin:0;padding-left:20px}.top10 li{margin:4px 0}.top10 b{color:var(--li)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.formgrid{grid-template-columns:1fr}}
+.ok{color:var(--li);font-weight:700}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="wrap">
+
+  <div id="loginView" class="login" hidden>
+    <div class="logo" style="font-size:20px">TECH <i>STORE</i></div>
+    <h1>Admin sign in</h1>
+    <p>Sign in with the store admin account to manage products, orders and settings.</p>
+    <form id="loginForm">
+      <label for="li-email">Email</label>
+      <input id="li-email" type="email" autocomplete="username" required>
+      <label for="li-pass">Password</label>
+      <input id="li-pass" type="password" autocomplete="current-password" required>
+      <p class="err" id="loginErr" role="alert"></p>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">Sign in</button>
+    </form>
+  </div>
+
+  <div id="appView" hidden>
+    <header class="top">
+      <div class="logo" style="font-size:20px">TECH <i>STORE</i> — ADMIN</div>
+      <div class="sp"></div>
+      <span class="who" id="whoami"></span>
+      <button class="btn o sm" id="logoutBtn" type="button">Log out</button>
+    </header>
+    <nav class="tabs" id="tabs">
+      <button type="button" data-tab="dashboard" class="on">Dashboard</button>
+      <button type="button" data-tab="orders">Orders</button>
+      <button type="button" data-tab="products">Products</button>
+      <button type="button" data-tab="settings">Settings</button>
+    </nav>
+
+    <section id="tab-dashboard">
+      <div class="cards">
+        <div class="card"><small>Visits today</small><b id="d-today">–</b><span class="sub">page loads today</span></div>
+        <div class="card"><small>Total visits</small><b id="d-total">–</b><span class="sub">all recorded page loads</span></div>
+        <div class="card"><small>Product views</small><b id="d-prodviews">–</b><span class="sub">product pages opened</span></div>
+        <div class="card"><small>Orders</small><b id="d-orders">–</b><span class="sub" id="d-pending"></span></div>
+      </div>
+      <div class="panel">
+        <h2>Top viewed products</h2>
+        <ol class="top10" id="d-top"><li class="note">Loading…</li></ol>
+        <p class="note">Visits are page loads recorded by the storefront, not unique people — one visitor can load several pages.</p>
+        <button class="btn o sm" id="d-refresh" type="button">Refresh</button>
+      </div>
+    </section>
+
+    <section id="tab-orders" hidden>
+      <div class="panel">
+        <h2>Orders <button class="btn o sm" id="o-refresh" type="button" style="float:right">Refresh</button></h2>
+        <div class="tblwrap"><table>
+          <thead><tr><th>Date / time</th><th>Customer</th><th>Phone</th><th>Product</th><th>Price</th><th>TrxID</th><th>Method</th><th>Status</th><th></th></tr></thead>
+          <tbody id="o-body"><tr><td colspan="9" class="note">Loading…</td></tr></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section id="tab-products" hidden>
+      <div class="panel" id="seedPanel" hidden>
+        <h2>No products in the database yet</h2>
+        <p class="note">The store is currently running from its built-in list. Load the 43 store products into the database to manage them here — the storefront will then read products from the database.</p>
+        <button class="btn l" id="seedBtn" type="button">Load the 43 store products into the database</button>
+        <p class="ok" id="seedMsg" hidden></p>
+      </div>
+      <div class="panel">
+        <h2>Products <button class="btn sm" id="addBtn" type="button" style="float:right">+ Add product</button></h2>
+        <div class="tblwrap"><table>
+          <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Link</th><th></th></tr></thead>
+          <tbody id="p-body"><tr><td colspan="5" class="note">Loading…</td></tr></tbody>
+        </table></div>
+      </div>
+      <div class="panel" id="prodFormPanel" hidden>
+        <h2 id="pf-title">Edit product</h2>
+        <form id="prodForm">
+          <input type="hidden" id="pf-id">
+          <div class="formgrid">
+            <div><label for="pf-name">Name</label><input id="pf-name" required></div>
+            <div><label for="pf-cat">Category</label><select id="pf-cat"></select></div>
+            <div><label for="pf-price">Price (৳)</label><input id="pf-price" type="number" min="0" step="1" required></div>
+            <div><label for="pf-old">Old price (৳, 0 = none)</label><input id="pf-old" type="number" min="0" step="1"></div>
+            <div><label for="pf-date">Date</label><input id="pf-date" type="text" placeholder="2026-12-06"></div>
+            <div><label for="pf-format">Format</label><input id="pf-format" placeholder="PDF, 100 pages"></div>
+            <div><label for="pf-device">Device / compatibility</label><input id="pf-device"></div>
+            <div><label for="pf-lang">Language</label><input id="pf-lang"></div>
+          </div>
+          <label for="pf-lk">Buy link</label><input id="pf-lk" type="url" placeholder="https://…">
+          <label for="pf-desc">Short description</label><textarea id="pf-desc"></textarea>
+          <label for="pf-inc">What's included (one per line)</label><textarea id="pf-inc"></textarea>
+          <label for="pf-learn">What buyers learn (one per line)</label><textarea id="pf-learn"></textarea>
+          <p class="err" id="pf-err" role="alert"></p>
+          <button class="btn" type="submit">Save product</button>
+          <button class="btn o" type="button" id="pf-cancel">Cancel</button>
+          <span class="ok" id="pf-msg" hidden></span>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-settings" hidden>
+      <div class="panel">
+        <h2>Store settings</h2>
+        <label for="set-nagad">Nagad number (shown at checkout)</label>
+        <input id="set-nagad" type="tel" style="max-width:320px">
+        <div><button class="btn" id="set-save" type="button">Save settings</button> <span class="ok" id="set-msg" hidden></span></div>
+      </div>
+      <div class="panel">
+        <h2>Account</h2>
+        <p class="note">You are signed in as <b id="set-email" style="color:var(--tx)"></b>.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+"use strict";
+const firebaseConfig={apiKey:"AIzaSyBo3zNwt1hUjJwOW2Kdh4BLZzAP34PlTbs",authDomain:"tech-store-ef603.firebaseapp.com",projectId:"tech-store-ef603",storageBucket:"tech-store-ef603.firebasestorage.app",messagingSenderId:"103378338185",appId:"1:103378338185:web:9f25de9cd420269282a158"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+const $=id=>document.getElementById(id);
+const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const taka=n=>"৳"+Number(n||0).toLocaleString("en-US");
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const CATS=[["ebooks","E-books & Guides"],["prompts","Prompt Packs"],["templates","Templates"],["content","Content Packs"],["designs","Designs"],["apps","Apps"],["free","Free Resources"],["services","Services"]];
+const catName=s=>{const c=CATS.find(c=>c[0]===s);return c?c[1]:s};
+/* Built-in store catalogue (same 43 products as the storefront), used once by the seed button. */
+const SEED=[
+["AI Video Mastery — Create Viral Reels & Shorts with AI Tools","ebooks","A complete practical guide to creating viral Reels and Shorts with AI tools.",1999,0,"2026-12-04",1,"PDF, 122 pages","Any phone, tablet or computer",["122-page PDF ebook","10 practical chapters","Copy-ready AI prompts","7-day action plan"],["Hooks and scripts that hold attention","AI voice, visuals and CapCut editing workflow","Titles, thumbnails and a posting system","Playbooks for Facebook, YouTube, Instagram and TikTok"],"English","https://prothoy.gumroad.com/l/dvbst"],
+["AI-Powered Business — Premium Bundle","ebooks","Two complete ebooks in one bundle: AI-Powered Business and Freelancing with AI.",2999,0,"2026-12-04",1,"PDF bundle, 2 ebooks","Any phone, tablet or computer",["AI-Powered Business ebook (PDF)","Freelancing with AI ebook (PDF)","Premium Edition 2026 content"],["Build a business around AI services","Freelancing with AI, from zero to first client","Practical systems and checklists"],"English","https://prothoy.gumroad.com/l/jvhzzad"],
+["Bangla AI Guide","ebooks","A beginner-friendly Bangla guide to using AI tools with confidence.",499,0,"2026-12-04",1,"PDF, 28 pages","Any phone, tablet or computer",["28-page PDF ebook in Bangla","Step-by-step free tool guides","Sample prompts with explanations","7-day start plan and final checklist"],["Fully written in Bangla script","ChatGPT, Claude, Gemini and Kimi covered","AI image, voice and video basics","Scam safety for Bangladeshi users"],"Bangla","https://prothoy.gumroad.com"],
+["Freelancing Roadmap (Bangla)","ebooks","A 90-day Bangla roadmap from choosing a skill to landing a first freelance client.",499,0,"2026-12-04",1,"PDF, 21 pages","Any phone, tablet or computer",["21-page PDF roadmap in Bangla","13-week plan, days 1 to 90","Pricing table in USD and BDT","30-day day-by-day checklist"],["Skill selection with honest difficulty notes","Fiverr, Upwork and local client routes","Payoneer, bKash and bank payments explained","Scams to avoid"],"Bangla","https://prothoy.gumroad.com"],
+["CapCut Video Editing Guide (Bangla)","ebooks","A complete Bangla guide to editing scroll-stopping videos in CapCut.",499,0,"2026-12-04",1,"PDF, 28 pages","Any phone, tablet or computer",["28-page PDF guide in Bangla","Export settings for Reels and Shorts","Full worked example: a 60-second reel","7-day practice plan"],["Captions, effects, audio and colour in CapCut","Speed ramping and templates","Copyright-safe music guidance","Common editing mistakes to avoid"],"Bangla","https://prothoy.gumroad.com"],
+["Canva Design Guide (Bangla)","ebooks","Learn poster, thumbnail and logo design with free Canva, in Bangla.",399,0,"2026-12-04",0,"PDF, 17 pages","Any phone, tablet or computer",["17-page PDF guide in Bangla","5 step-by-step design walkthroughs","Free vs Pro limits explained honestly","8 practice exercises"],["Posters, thumbnails, logos and covers","Colour, fonts and spacing principles","Brand kit workarounds on the free plan","Correct sizes and export settings"],"Bangla","https://prothoy.gumroad.com"],
+["YouTube Channel Start Guide (Bangla)","ebooks","Start and grow a YouTube channel the honest way, explained in Bangla.",399,0,"2026-12-04",0,"PDF, 18 pages","Any phone, tablet or computer",["18-page PDF guide in Bangla","First-10-videos plan","Day-by-day 30-day plan","Title and thumbnail formulas"],["Channel setup step by step","Honest monetisation requirements","Shorts vs long videos compared","12 common mistakes to avoid"],"Bangla","https://prothoy.gumroad.com"],
+["Facebook Page Growth Guide (Bangla)","ebooks","Set up and grow a Facebook creator page with organic content, in Bangla.",399,0,"2026-12-04",0,"PDF, 12 pages","Any phone, tablet or computer",["12-page PDF guide in Bangla","Full page setup checklist","30-day content plan","Weekly review routine"],["Hook formulas with Bangla examples","Watch-time and retention tactics","Comment and inbox handling","No bought followers, ever"],"Bangla","https://prothoy.gumroad.com"],
+["Instagram Growth Guide (Bangla)","ebooks","Grow on Instagram with Reels, hooks and an honest organic plan, in Bangla.",399,0,"2026-12-04",0,"PDF, 20 pages","Any phone, tablet or computer",["20-page PDF guide in Bangla","Reels production system","30-day posting plan","Insights reading guide"],["10 hook formulas with examples","Stories and Highlights strategy","Honest hashtag guidance","Staged 0 to 1,000 follower plan"],"Bangla","https://prothoy.gumroad.com"],
+["TikTok Growth Guide (Bangla)","ebooks","A Bangla guide to TikTok content, hooks and steady organic growth.",399,0,"2026-12-04",0,"PDF, 23 pages","Any phone, tablet or computer",["23-page PDF guide in Bangla","12 hook formulas","30-day content plan","TikTok LIVE basics"],["How watch time and rewatch drive reach","8 formats that work in Bangladesh","Honest monetisation notes for Bangladesh","10 mistakes that stall growth"],"Bangla","https://prothoy.gumroad.com"],
+["Online Shop Start Guide (Bangla)","ebooks","Start an online shop in Bangladesh: page setup, pricing, delivery and COD, in Bangla.",499,0,"2026-12-04",0,"PDF, 25 pages","Any phone, tablet or computer",["25-page PDF guide in Bangla","Worked pricing example","Customer message templates","30-day launch plan"],["Facebook shop and Daraz basics","Phone product photography","COD and courier handling in Bangladesh","Fraud and return handling"],"Bangla","https://prothoy.gumroad.com"],
+["Logo Design Guide (Bangla)","ebooks","Logo design principles and step-by-step walkthroughs, in Bangla.",399,0,"2026-12-04",0,"PDF, 30 pages","Any phone, tablet or computer",["30-page PDF guide in Bangla","3 step-by-step logo walkthroughs","Colour psychology table","8 practice exercises"],["5 logo types with examples","Free tools reviewed honestly","PNG, SVG and PDF formats explained","Client delivery folder structure"],"Bangla","https://prothoy.gumroad.com"],
+["Bangla Kids Story Book","ebooks","Five original Bangla moral stories for children, with a one-line lesson in each.",299,0,"2026-12-04",0,"PDF, 5 stories","Any phone, tablet or computer",["15-page PDF story book","5 original Bangla stories","A moral at the end of each story","Note page for parents"],["Stories about kindness and honesty","Hard work, curiosity and helping others","Simple language for young readers","Read-aloud friendly"],"Bangla","https://prothoy.gumroad.com"],
+["AI Prompt Pack for Freelancers — 100 Prompts","prompts","100 copy-paste prompts for proposals, scripts, design briefs and client work.",499,0,"2026-12-04",0,"PDF, 36 pages","Any phone, tablet or computer",["36-page PDF prompt pack","100 copy-paste prompts","Prompts in 8 categories","A usage note with every prompt"],["Proposals and gig descriptions","Video scripts and social posts","Client emails and product descriptions","YouTube titles and hooks"],"English + Banglish","https://prothoy.gumroad.com"],
+["AI Image Prompt Pack — 200 Prompts","prompts","200 copy-paste image prompts with the best free tool for each.",599,0,"2026-12-04",0,"PDF, 47 pages","Any phone, tablet or computer",["47-page PDF prompt pack","200 copy-paste image prompts","25 prompts in each of 8 categories","Best free tool named for every prompt"],["Portraits and product photos","Posters, thumbnails and logos","3D characters and backgrounds","A one-line tip with every prompt"],"English","https://prothoy.gumroad.com"],
+["AI Tools Directory 2026 — 100 Tools","ebooks","100 AI tools organised by category, with free-plan notes for each.",499,0,"2026-12-04",0,"PDF, 23 pages","Any phone, tablet or computer",["23-page PDF directory","100 tools in 10 categories","Free-plan note for every tool","A free starter stack suggestion"],["Chat, image, video and voice tools","Writing, design and coding tools","Honest free vs paid labels","How to choose the right tool"],"English","https://prothoy.gumroad.com"],
+["50 Viral Shorts Script Pack","content","50 ready Banglish Reels and Shorts scripts with hooks and CTAs.",499,0,"2026-12-04",0,"PDF, 54 pages","Any phone, tablet or computer",["54-page PDF script pack","50 complete short scripts","Hook, body and CTA in every script","Topics across AI and tech"],["Hook in the first 3 seconds","About 100 to 150 speakable words each","Made for Reels, Shorts and TikTok","Structured on formats that retain viewers"],"Banglish","https://prothoy.gumroad.com"],
+["30-Day Social Media Content Calendar","content","A day-by-day 30-day posting plan for a tech or AI page.",299,0,"2026-12-04",0,"PDF, 6 pages","Any phone, tablet or computer",["30-day posting calendar (PDF)","A topic, hook and CTA for every day","Weekly review checklist","Topic reuse tips"],["Reels, posters, carousels and stories","One secret topic every week","Bangladesh posting-time suggestions","Built for a tech or AI page"],"Banglish","https://prothoy.gumroad.com"],
+["CV / Resume Template Pack","templates","Five fill-in CV templates for freelancers, editors, designers and graduates.",399,0,"2026-12-04",0,"PDF, 5 templates","Any phone, tablet or computer",["29-page PDF pack","5 complete CV templates","Example wording for every section","Full guide to filling and sending"],["Freelancer, editor and designer CVs","Virtual assistant and graduate CVs","Strong vs weak bullet examples","ATS keyword and formatting tips"],"English","https://prothoy.gumroad.com"],
+["Freelancing Proposal Template Pack","templates","Ten ready proposal templates for Fiverr, Upwork and direct clients.",399,0,"2026-12-04",0,"PDF, 10 templates","Any phone, tablet or computer",["41-page PDF pack","10 full proposal templates","Pricing message templates","Follow-up message templates"],["Fiverr, Upwork and direct clients","A why-this-works note per template","Deposit and price-increase wording","60-second pre-send checklist"],"English","https://prothoy.gumroad.com"],
+["Business Email Template Pack — 40 Emails","templates","40 ready business emails for clients, payments and partnerships.",399,0,"2026-12-04",0,"PDF, 34 pages","Any phone, tablet or computer",["34-page PDF pack","40 ready business emails","Subject lines for every email","Tone guide and pre-send checklist"],["Payment requests and late follow-ups","Quotations, proposals and updates","Complaint and refund replies","Partnership and job emails"],"English","https://prothoy.gumroad.com"],
+["Notion Productivity Template Pack","templates","Five Notion templates written out in full, ready to rebuild step by step.",499,0,"2026-12-04",0,"PDF, 23 pages","Any phone, tablet or computer",["23-page PDF pack","5 complete Notion templates","Full property tables and views","Numbered rebuild steps"],["Personal dashboard and client tracker","Content planner and finance tracker","Goal and habit tracker","Honest Notion free-plan limits"],"English","https://prothoy.gumroad.com"],
+["Website Template Pack — 3 HTML Templates","templates","Three complete single-file HTML website templates plus a customising guide.",599,0,"2026-12-04",0,"HTML files + guide PDF","Any phone, tablet or computer",["3 single-file HTML templates","15-page customising guide (PDF)","Portfolio, agency and shop layouts","Free publishing steps for Vercel and Netlify"],["Mobile-responsive designs","Edit name, text, images and links","No build tools needed","Navy and glowing-blue styling"],"English","https://prothoy.gumroad.com"],
+["Small Business Toolkit","templates","Invoice, quotation, price list and order templates for Bangladeshi small businesses.",399,0,"2026-12-04",0,"PDF, 10 pages","Any phone, tablet or computer",["10-page PDF toolkit","6 fill-in business templates","Field-by-field usage guide","bKash, Nagad and bank payment blocks"],["Invoice and quotation templates","Price list and client order sheet","Delivery tracker with COD column","Monthly income and expense sheet"],"Bangla + English","https://prothoy.gumroad.com"],
+["Budget Planner Pack","templates","Budget, savings, loan and expense sheets with a Bangla and English guide.",299,0,"2026-12-04",0,"PDF, 17 pages","Any phone, tablet or computer",["17-page PDF planner pack","5 money worksheets","Worked examples with real numbers","Monthly review checklist"],["Monthly budget sheet","Savings goal and loan trackers","Daily expense log","Seller price-calculation sheet"],"Bangla + English","https://prothoy.gumroad.com"],
+["Thumbnail Template Pack","designs","15 thumbnail layout recipes with sizes, colour combos and headline formulas.",499,0,"2026-12-04",0,"PDF + 5 sample thumbnails","Any phone, tablet or computer",["16-page PDF recipe book","15 thumbnail layout recipes","5 ready sample thumbnails (PNG)","Quick-pick table and 10-second test"],["Sizes for 1280x720 and 1080x1920","Colour combos in the Tech Store palette","Banglish and English headline formulas","Do and don't list per recipe"],"Banglish","https://prothoy.gumroad.com"],
+["AI Design Resource Pack — 12 Images","designs","12 premium navy-and-blue AI design images for posters and thumbnails.",399,0,"2026-12-04",0,"PNG images + guide","Any phone, tablet or computer",["12 AI design images (PNG)","Short usage guide (PDF)","Navy and glowing-blue themes","Robot, astronaut, rocket and more"],["Poster and thumbnail backgrounds","Presentation-ready artwork","No text baked into the images","Use notes included"],"English","https://prothoy.gumroad.com"],
+["AI Stock Photo Pack Vol. 1 — 12 Photos","designs","12 photorealistic AI stock photos for business and creator content.",399,0,"2026-12-04",0,"PNG images + guide","Any phone, tablet or computer",["12 AI stock photos (PNG)","Guide with keywords per photo","Business and creator scenes","Suggested uses for every photo"],["Meetings, freelancing and delivery","Online shopping and teaching","Small shop and support scenes","No logos or text in images"],"English","https://prothoy.gumroad.com"],
+["Print Design — AI IS MY TEAM (T-shirt)","designs","A glowing blue robot T-shirt design reading AI IS MY TEAM, on a transparent background.",499,0,"2026-12-04",0,"Transparent PNG","Any phone, tablet or computer",["Transparent PNG design file","1600x1600 resolution","Ready for print-on-demand upload","Robot artwork with bold lettering"],["Transparent background","Works on dark and light shirts","Premium glowing-blue style","Designed for creators"],"English","https://prothoy.gumroad.com"],
+["Free PDF Guide","free","Our free PDF guide, shared through the Tech Prothoy WhatsApp channel.",0,0,"2026-12-04",0,"PDF guide via WhatsApp channel","Any phone, tablet or computer",["Free PDF guide","Delivered in the WhatsApp channel","New guides announced on the channel","No payment needed"],["Join the channel to receive it","Guides in Bangla","Made for AI and tech learners","Completely free"],"Bangla","https://whatsapp.com/channel/0029VbEbYSH4Spk9FcXSzw25"],
+["Free AI Tools Articles","free","Five free beginner-friendly articles about AI tools on the AI Tools Hub website.",0,0,"2026-12-04",0,"5 free articles (web)","Any phone, tablet or computer",["5 free articles","Read online, no signup","Beginner-friendly topics","New articles added over time"],["Free AI tools to try first","Making your first AI video","ChatGPT vs Claude vs Gemini","AI photo editing tools"],"English","https://ai-tools-hub-ashen.vercel.app"],
+["AI Automation Setup for Facebook Page","services","We set up Meta AI auto-reply and comment automation on your Facebook Page.",2500,0,"2026-12-04",0,"Setup service by Grafexo","Any phone, tablet or computer",["Meta Business Agent configuration","Comment-to-message automation","Testing and handover","Setup by Grafexo"],["Replies in your customers' language","Appointment booking option available","Honest scope: new and inactive chats","Order by messaging the Page"],"Bangla + English","https://www.facebook.com/TechProthoy"],
+["The Complete AI Guide — English Edition","ebooks","A complete, detailed guide to using AI tools for work, content and business.",499,0,"2026-12-05",0,"PDF, 111 pages","Any phone, tablet or computer",["111-page PDF ebook","Step-by-step guides for the main AI tools","Copy-ready prompts with explanations","Checklists and practice exercises"],["Chat, image, video and voice AI tools","Writing, research and everyday work with AI","Using AI for content and small business tasks","Free vs paid tools, chosen honestly"],"English","https://prothoy.gumroad.com"],
+["CapCut Video Editing Guide — English Edition","ebooks","Complete CapCut editing, from the basics to advanced effects, captions and export settings.",499,0,"2026-12-05",0,"PDF, 198 pages","Any phone, tablet or computer",["198-page PDF ebook","Beginner-to-advanced editing workflow","Caption, effects and audio chapters","Export settings for every platform"],["Cuts, transitions and speed ramping","Auto captions and text effects","Colour, overlays and keyframe animation","Clean exports for Reels, Shorts and TikTok"],"English","https://prothoy.gumroad.com"],
+["Freelancing Roadmap — English Edition","ebooks","A step-by-step roadmap from first skill to first client and steady freelance work, with no hype.",499,0,"2026-12-05",0,"PDF, 169 pages","Any phone, tablet or computer",["169-page PDF ebook","Week-by-week action roadmap","Pricing and proposal guidance","Client-finding checklists"],["Choosing a skill with honest difficulty notes","Fiverr, Upwork and direct client routes","Writing proposals that get replies","Payments, pricing and scams to avoid"],"English","https://prothoy.gumroad.com"],
+["Canva Design Guide — English Edition","ebooks","Canva from the basics to professional designs for social media and business.",449,0,"2026-12-05",0,"PDF, 121 pages","Any phone, tablet or computer",["121-page PDF ebook","Step-by-step design walkthroughs","Free vs Pro limits explained honestly","Practice exercises throughout"],["Posters, thumbnails, logos and covers","Colour, fonts and spacing principles","Brand kits and reusable templates","Correct sizes and export settings"],"English","https://prothoy.gumroad.com"],
+["Online Shop Guide — English Edition","ebooks","Starting and running an online shop: products, pages, orders, delivery and growth.",449,0,"2026-12-05",0,"PDF, 101 pages","Any phone, tablet or computer",["101-page PDF ebook","Shop setup checklists","Order and delivery workflow","Worked pricing examples"],["Choosing products and setting prices","Running a shop page that converts","Taking orders and handling delivery","Growing repeat customers honestly"],"English","https://prothoy.gumroad.com"],
+["YouTube Channel Start Guide — English Edition","ebooks","Starting a YouTube channel the right way: niche, setup, first videos and growth.",449,0,"2026-12-05",0,"PDF, 102 pages","Any phone, tablet or computer",["102-page PDF ebook","Channel setup checklist","First-10-videos plan","Title and thumbnail formulas"],["Picking a niche you can sustain","Uploading and optimising your first videos","Shorts vs long videos compared","Honest monetisation requirements"],"English","https://prothoy.gumroad.com"],
+["Facebook Page Growth Guide — English Edition","ebooks","Growing a Facebook Page with content systems, reach and monetization readiness.",449,0,"2026-12-05",0,"PDF, 100 pages","Any phone, tablet or computer",["100-page PDF ebook","Full page setup checklist","30-day content plan","Weekly review routine"],["Hooks and formats that hold attention","Watch-time and retention tactics","Comment and inbox handling","Preparing a page for monetization"],"English","https://prothoy.gumroad.com"],
+["Instagram Growth Guide — English Edition","ebooks","Growing on Instagram: profile setup, reels, a posting system and audience building.",449,0,"2026-12-05",0,"PDF, 126 pages","Any phone, tablet or computer",["126-page PDF ebook","Reels production system","30-day posting plan","Insights reading guide"],["Profile and bio that convert visitors","Hook formulas with examples","Stories and Highlights strategy","A staged, honest growth plan"],"English","https://prothoy.gumroad.com"],
+["TikTok Growth Guide — English Edition","ebooks","Growing on TikTok with a content system, strong hooks, posting rhythm and analytics.",449,0,"2026-12-05",0,"PDF, 111 pages","Any phone, tablet or computer",["111-page PDF ebook","Hook formulas with examples","30-day content plan","Analytics reading guide"],["How watch time and rewatch drive reach","Formats that work for new accounts","Posting times and consistency systems","Mistakes that stall growth"],"English","https://prothoy.gumroad.com"],
+["Logo Design Guide — English Edition","ebooks","Logo design principles and workflow, from client brief to final files.",449,0,"2026-12-05",0,"PDF, 101 pages","Any phone, tablet or computer",["101-page PDF ebook","Step-by-step logo walkthroughs","Colour psychology table","Practice exercises"],["The main logo types, with examples","Taking a brief and sketching concepts","Free tools reviewed honestly","Delivering PNG, SVG and PDF files"],"English","https://prothoy.gumroad.com"],
+["Kids Story Book — English Edition","ebooks","21 original stories for children — fun tales with a gentle moral in each.",399,0,"2026-12-05",0,"PDF, 111 pages","Any phone, tablet or computer",["111-page PDF story book","21 original English stories","A moral at the end of each story","Note page for parents"],["Stories about kindness and honesty","Hard work, curiosity and helping others","Simple language for young readers","Read-aloud friendly"],"English","https://prothoy.gumroad.com"]
+];
+
+/* ---------- Auth ---------- */
+let currentUser=null;
+auth.onAuthStateChanged(user=>{
+  currentUser=user||null;
+  $("loginView").hidden=!!user;
+  $("appView").hidden=!user;
+  if(user){
+    $("whoami").textContent=user.email||"";
+    $("set-email").textContent=user.email||"";
+    loadDashboard();loadOrders();loadProducts();loadSettings();
+  }
+});
+$("loginForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  $("loginErr").textContent="";
+  auth.signInWithEmailAndPassword($("li-email").value.trim(),$("li-pass").value)
+    .catch(err=>{$("loginErr").textContent=err.message||"Sign-in failed."});
+});
+$("logoutBtn").addEventListener("click",()=>auth.signOut());
+
+/* ---------- Tabs ---------- */
+$("tabs").addEventListener("click",e=>{
+  const b=e.target.closest("[data-tab]");if(!b)return;
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  ["dashboard","orders","products","settings"].forEach(t=>{$("tab-"+t).hidden=t!==b.dataset.tab});
+});
+
+/* ---------- Dashboard ---------- */
+function loadDashboard(){
+  db.collection("events").get().then(snap=>{
+    let total=0,today=0,prodViews=0;const byProd={};
+    const td=todayStr();
+    snap.forEach(doc=>{const d=doc.data();
+      if(d.type==="view"){total++;if(d.day===td)today++}
+      else if(d.type==="product"){prodViews++;if(d.product)byProd[d.product]=(byProd[d.product]||0)+1}
+    });
+    $("d-today").textContent=today;
+    $("d-total").textContent=total;
+    $("d-prodviews").textContent=prodViews;
+    const top=Object.entries(byProd).sort((a,b)=>b[1]-a[1]).slice(0,10);
+    $("d-top").innerHTML=top.length?top.map(([n,c])=>`<li>${esc(n)} — <b>${c}</b> views</li>`).join(""):'<li class="note">No product views recorded yet.</li>';
+  }).catch(err=>{$("d-top").innerHTML='<li class="note">Could not load events: '+esc(err.message)+"</li>"});
+  db.collection("orders").get().then(snap=>{
+    let pending=0;snap.forEach(doc=>{if(doc.data().status==="Pending")pending++});
+    $("d-orders").textContent=snap.size;
+    $("d-pending").textContent=pending+" pending";
+  }).catch(()=>{$("d-orders").textContent="–"});
+}
+$("d-refresh").addEventListener("click",loadDashboard);
+
+/* ---------- Orders ---------- */
+const STATUSES=["Pending","Confirmed","Delivered","Cancelled"];
+function fmtTs(ts){if(!ts)return "—";const d=typeof ts.toDate==="function"?ts.toDate():(ts.seconds?new Date(ts.seconds*1000):null);return d?d.toLocaleString():"—"}
+function loadOrders(){
+  db.collection("orders").orderBy("ts","desc").get().then(snap=>{
+    if(snap.empty){$("o-body").innerHTML='<tr><td colspan="9" class="note">No orders yet.</td></tr>';return}
+    $("o-body").innerHTML=snap.docs.map(doc=>{
+      const d=doc.data();
+      const opts=STATUSES.map(s=>`<option value="${s}"${s===d.status?" selected":""}>${s}</option>`).join("");
+      return `<tr data-id="${doc.id}"><td>${esc(fmtTs(d.ts))}</td><td>${esc(d.name)}</td><td>${esc(d.phone)}</td><td>${esc(d.product)}</td><td>${esc(taka(d.price))}</td><td>${esc(d.trx)}</td><td>${esc(d.method)}</td><td><select data-status="${doc.id}">${opts}</select></td><td><button type="button" class="btn danger sm" data-del-order="${doc.id}">Delete</button></td></tr>`;
+    }).join("");
+  }).catch(err=>{$("o-body").innerHTML='<tr><td colspan="9" class="note">Could not load orders: '+esc(err.message)+"</td></tr>"});
+}
+$("o-refresh").addEventListener("click",loadOrders);
+$("o-body").addEventListener("change",e=>{
+  const sel=e.target.closest("[data-status]");if(!sel)return;
+  db.collection("orders").doc(sel.dataset.status).update({status:sel.value}).catch(err=>{alert("Status update failed: "+err.message);loadOrders()});
+});
+$("o-body").addEventListener("click",e=>{
+  const b=e.target.closest("[data-del-order]");if(!b)return;
+  if(!confirm("Delete this order? This cannot be undone."))return;
+  db.collection("orders").doc(b.dataset.delOrder).delete().then(()=>{const tr=b.closest("tr");if(tr)tr.remove()}).catch(err=>alert("Delete failed: "+err.message));
+});
+
+/* ---------- Products ---------- */
+let prodDocs=[]; /* [{id, data}] in ord order */
+function loadProducts(){
+  db.collection("products").orderBy("ord").get().then(snap=>{
+    prodDocs=snap.docs.map(doc=>({id:doc.id,data:doc.data()}));
+    $("seedPanel").hidden=!snap.empty;
+    $("seedBtn").disabled=!snap.empty;
+    if(snap.empty){$("p-body").innerHTML='<tr><td colspan="5" class="note">No products in the database yet — the store is running from its built-in list. Use the seed button above.</td></tr>';return}
+    $("p-body").innerHTML=prodDocs.map(({id,data:d})=>`<tr><td>${esc(d.name)}</td><td>${esc(catName(d.cat))}</td><td>${esc(taka(d.price))}</td><td>${d.lk?`<a href="${esc(d.lk)}" target="_blank" rel="noopener">${esc(String(d.lk).slice(0,42))}…</a>`:"—"}</td><td style="white-space:nowrap"><button type="button" class="btn o sm" data-edit-prod="${id}">Edit</button> <button type="button" class="btn danger sm" data-del-prod="${id}">Delete</button></td></tr>`).join("");
+  }).catch(err=>{$("p-body").innerHTML='<tr><td colspan="5" class="note">Could not load products: '+esc(err.message)+"</td></tr>"});
+}
+$("seedBtn").addEventListener("click",()=>{
+  const btn=$("seedBtn");btn.disabled=true;btn.textContent="Loading…";
+  const batch=db.batch();
+  SEED.forEach((r,k)=>{
+    batch.set(db.collection("products").doc(),{name:r[0],cat:r[1],desc:r[2],price:r[3],old:r[4],date:r[5],flag:r[6],format:r[7],device:r[8],includes:r[9],learn:r[10],lang:r[11],lk:r[12],ord:k});
+  });
+  batch.commit().then(()=>{
+    $("seedMsg").hidden=false;$("seedMsg").textContent="Done — 43 products loaded into the database.";
+    btn.textContent="Loaded";loadProducts();
+  }).catch(err=>{btn.disabled=false;btn.textContent="Load the 43 store products into the database";alert("Seeding failed: "+err.message)});
+});
+const pfCat=$("pf-cat");
+pfCat.innerHTML=CATS.map(([s,n])=>`<option value="${s}">${n}</option>`).join("");
+const lines=v=>String(v||"").split("\n").map(x=>x.trim()).filter(Boolean);
+function openProdForm(entry){
+  $("prodFormPanel").hidden=false;
+  $("pf-err").textContent="";$("pf-msg").hidden=true;
+  $("pf-title").textContent=entry?"Edit product":"Add product";
+  const d=entry?entry.data:null;
+  $("pf-id").value=entry?entry.id:"";
+  $("pf-name").value=d?d.name||"":"";
+  pfCat.value=d&&d.cat?d.cat:"ebooks";
+  $("pf-price").value=d?d.price??"":"";
+  $("pf-old").value=d?d.old??0:0;
+  $("pf-date").value=d?d.date||"":todayStr();
+  $("pf-format").value=d?d.format||"":"";
+  $("pf-device").value=d?d.device||"":"Any phone, tablet or computer";
+  $("pf-lang").value=d?d.lang||"":"English";
+  $("pf-lk").value=d?d.lk||"":"";
+  $("pf-desc").value=d?d.desc||"":"";
+  $("pf-inc").value=d&&Array.isArray(d.includes)?d.includes.join("\n"):"";
+  $("pf-learn").value=d&&Array.isArray(d.learn)?d.learn.join("\n"):"";
+  $("prodFormPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("addBtn").addEventListener("click",()=>openProdForm(null));
+$("pf-cancel").addEventListener("click",()=>{$("prodFormPanel").hidden=true});
+$("p-body").addEventListener("click",e=>{
+  const ed=e.target.closest("[data-edit-prod]");
+  if(ed){openProdForm(prodDocs.find(p=>p.id===ed.dataset.editProd));return}
+  const del=e.target.closest("[data-del-prod]");
+  if(del){
+    const entry=prodDocs.find(p=>p.id===del.dataset.delProd);
+    if(!confirm('Delete "'+(entry?entry.data.name:"this product")+'"? This cannot be undone.'))return;
+    db.collection("products").doc(del.dataset.delProd).delete().then(loadProducts).catch(err=>alert("Delete failed: "+err.message));
+  }
+});
+$("prodForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  $("pf-err").textContent="";
+  const id=$("pf-id").value;
+  const existing=id?prodDocs.find(p=>p.id===id):null;
+  const data={
+    name:$("pf-name").value.trim(),
+    cat:pfCat.value,
+    desc:$("pf-desc").value.trim(),
+    price:Number($("pf-price").value)||0,
+    old:Number($("pf-old").value)||0,
+    date:$("pf-date").value.trim(),
+    flag:existing?existing.data.flag||0:0,
+    format:$("pf-format").value.trim(),
+    device:$("pf-device").value.trim(),
+    includes:lines($("pf-inc").value),
+    learn:lines($("pf-learn").value),
+    lang:$("pf-lang").value.trim(),
+    lk:$("pf-lk").value.trim(),
+    ord:existing?existing.data.ord??0:(prodDocs.length?Math.max(...prodDocs.map(p=>p.data.ord||0))+1:0)
+  };
+  if(!data.name){$("pf-err").textContent="Name is required.";return}
+  const done=()=>{$("pf-msg").hidden=false;$("pf-msg").textContent=" Saved.";loadProducts();if(!id)$("prodFormPanel").hidden=true};
+  const fail=err=>{$("pf-err").textContent="Save failed: "+err.message};
+  if(id)db.collection("products").doc(id).set(data).then(done).catch(fail);
+  else db.collection("products").add(data).then(done).catch(fail);
+});
+
+/* ---------- Settings ---------- */
+function loadSettings(){
+  db.collection("settings").doc("store").get().then(doc=>{
+    if(doc.exists&&doc.data().nagad)$("set-nagad").value=doc.data().nagad;
+  }).catch(()=>{});
+}
+$("set-save").addEventListener("click",()=>{
+  const v=$("set-nagad").value.trim();
+  db.collection("settings").doc("store").set({nagad:v},{merge:true}).then(()=>{
+    $("set-msg").hidden=false;$("set-msg").textContent=" Saved.";
+    setTimeout(()=>{$("set-msg").hidden=true},2500);
+  }).catch(err=>alert("Save failed: "+err.message));
+});
+</script>
+</body></html>

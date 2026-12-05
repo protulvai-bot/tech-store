@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Store — Admin Setup</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#0d0a1f;color:#f2efff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:#171233;border:1px solid #2c2160;border-radius:18px;padding:32px 28px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+h1{font-size:22px;margin-bottom:6px}
+h1 span{color:#C5F542}
+p{color:#a99fd6;font-size:14px;margin-bottom:20px;line-height:1.5}
+label{display:block;font-size:13px;color:#a99fd6;margin:14px 0 6px}
+input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #2c2160;background:#0d0a1f;color:#f2efff;font-size:15px;outline:none}
+input:focus{border-color:#7957E8}
+button{width:100%;margin-top:22px;padding:13px;border:none;border-radius:10px;background:#7957E8;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+button:hover{background:#8a6bf0}
+.msg{margin-top:16px;font-size:14px;line-height:1.5;display:none}
+.err{color:#ff8a8a}.ok{color:#C5F542}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>TECH <span>STORE</span></h1>
+<p>One-time admin account setup. Create the account you will use to sign in at the admin panel.</p>
+<label>Admin email</label>
+<input id="email" type="email" autocomplete="username" placeholder="you@example.com">
+<label>Password (min 6 characters)</label>
+<input id="pass" type="password" autocomplete="new-password" placeholder="••••••••">
+<button id="btn">Create admin account</button>
+<div class="msg err" id="err"></div>
+<div class="msg ok" id="ok"></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyBo3zNwt1hUjJwOW2Kdh4BLZzAP34PlTbs",authDomain:"tech-store-ef603.firebaseapp.com",projectId:"tech-store-ef603",storageBucket:"tech-store-ef603.firebasestorage.app",messagingSenderId:"103378338185",appId:"1:103378338185:web:9f25de9cd420269282a158"});
+document.getElementById('btn').onclick=function(){
+  var e=document.getElementById('email').value.trim(),p=document.getElementById('pass').value;
+  var err=document.getElementById('err'),ok=document.getElementById('ok');
+  err.style.display='none';ok.style.display='none';
+  if(!e||p.length<6){err.textContent='Enter an email and a password of at least 6 characters.';err.style.display='block';return;}
+  firebase.auth().createUserWithEmailAndPassword(e,p).then(function(){
+    ok.innerHTML='Admin account created. Now go to the <a style="color:#C5F542" href="/admin">admin panel</a> and sign in.';ok.style.display='block';
+  }).catch(function(x){err.textContent=x.message;err.style.display='block';});
+};
+</script>
+</body>
+</html>
