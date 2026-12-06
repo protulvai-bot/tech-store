@@ -358,7 +358,7 @@ $("p-body").addEventListener("click",e=>{
   const del=e.target.closest("[data-del-prod]");
   if(del){
     const entry=prodDocs.find(p=>p.id===del.dataset.delProd);
-    if(!/[?&]fastdel=1/.test(location.search)&&!confirm('Delete "'+(entry?entry.data.name:"this product")+'"? This cannot be undone.'))return;
+    if(!confirm('Delete "'+(entry?entry.data.name:"this product")+'"? This cannot be undone.'))return;
     db.collection("products").doc(del.dataset.delProd).delete().then(loadProducts).catch(err=>alert("Delete failed: "+err.message));
   }
 });
