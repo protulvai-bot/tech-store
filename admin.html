@@ -118,8 +118,8 @@ td select{width:auto;margin:0;padding:6px 10px}
     <section id="tab-products" hidden>
       <div class="panel" id="seedPanel" hidden>
         <h2>No products in the database yet</h2>
-        <p class="note">The store is currently running from its built-in list. Load the 43 store products into the database to manage them here — the storefront will then read products from the database.</p>
-        <button class="btn l" id="seedBtn" type="button">Load the 43 store products into the database</button>
+        <p class="note">The store is currently running from its built-in list. Load the 32 store products into the database to manage them here — the storefront will then read products from the database.</p>
+        <button class="btn l" id="seedBtn" type="button">Load the 32 store products into the database</button>
         <p class="ok" id="seedMsg" hidden></p>
       </div>
       <div class="panel">
@@ -192,7 +192,7 @@ const taka=n=>"৳"+Number(n||0).toLocaleString("en-US");
 const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const CATS=[["ebooks","E-books & Guides"],["prompts","Prompt Packs"],["templates","Templates"],["content","Content Packs"],["designs","Designs"],["apps","Apps"],["free","Free Resources"],["services","Services"]];
 const catName=s=>{const c=CATS.find(c=>c[0]===s);return c?c[1]:s};
-/* Built-in store catalogue (same 43 products as the storefront), used once by the seed button. */
+/* Built-in store catalogue (same 32 products as the storefront), used once by the seed button. */
 const SEED=[
 ["AI Video Mastery — Create Viral Reels & Shorts with AI Tools","ebooks","A complete practical guide to creating viral Reels and Shorts with AI tools.",1999,0,"2026-12-04",1,"PDF, 122 pages","Any phone, tablet or computer",["122-page PDF ebook","10 practical chapters","Copy-ready AI prompts","7-day action plan"],["Hooks and scripts that hold attention","AI voice, visuals and CapCut editing workflow","Titles, thumbnails and a posting system","Playbooks for Facebook, YouTube, Instagram and TikTok"],"English","https://prothoy.gumroad.com/l/dvbst","covers/ai_video_mastery.jpg","https://drive.google.com/file/d/15b5jz3KjT2thkxWYL-8QXydRjxQFa7gv/view"],
 ["AI-Powered Business — Premium Bundle","ebooks","Two complete ebooks in one bundle: AI-Powered Business and Freelancing with AI.",2999,0,"2026-12-04",1,"PDF bundle, 2 ebooks","Any phone, tablet or computer",["AI-Powered Business ebook (PDF)","Freelancing with AI ebook (PDF)","Premium Edition 2026 content"],["Build a business around AI services","Freelancing with AI, from zero to first client","Practical systems and checklists"],"English","https://prothoy.gumroad.com/l/jvhzzad"],
@@ -321,9 +321,9 @@ $("seedBtn").addEventListener("click",()=>{
     batch.set(db.collection("products").doc(),{name:r[0],cat:r[1],desc:r[2],price:r[3],old:r[4],date:r[5],flag:r[6],format:r[7],device:r[8],includes:r[9],learn:r[10],lang:r[11],lk:r[12],img:r[13]||"",pv:r[14]||"",ord:k});
   });
   batch.commit().then(()=>{
-    $("seedMsg").hidden=false;$("seedMsg").textContent="Done — 43 products loaded into the database.";
+    $("seedMsg").hidden=false;$("seedMsg").textContent="Done — 32 products loaded into the database.";
     btn.textContent="Loaded";loadProducts();
-  }).catch(err=>{btn.disabled=false;btn.textContent="Load the 43 store products into the database";alert("Seeding failed: "+err.message)});
+  }).catch(err=>{btn.disabled=false;btn.textContent="Load the 32 store products into the database";alert("Seeding failed: "+err.message)});
 });
 const pfCat=$("pf-cat");
 pfCat.innerHTML=CATS.map(([s,n])=>`<option value="${s}">${n}</option>`).join("");
