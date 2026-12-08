@@ -994,6 +994,6 @@ FBDB.collection("products").orderBy("ord").get().then(snap=>{if(snap.empty)retur
 FBDB.collection("settings").doc("store").get().then(doc=>{if(doc.exists){const ng=(doc.data()||{}).nagad_unused;if(ng){NAGAD=String(ng);const pn=document.getElementById("paynum");if(pn)pn.textContent=NAGAD;if((location.hash||"")==="#checkout")try{render()}catch(e){}}}}).catch(()=>{});
 }
 </script><script src="ts-tracker.js" defer></script>
-<style>html.lock,body.lock{overflow:hidden!important}.mov{overscroll-behavior:contain}button{-webkit-tap-highlight-color:transparent}button:focus:not(:focus-visible){outline:none}</style>
+<style>html.lock,body.lock{overflow:hidden!important}.mov{overscroll-behavior:contain}button{-webkit-tap-highlight-color:transparent}button:focus:not(:focus-visible){outline:none}.nl{padding:26px 18px;border-radius:20px}.nl h2{font-size:22px;margin-bottom:4px}.nl p{margin:0 auto 14px}.nlf input{height:44px}.nlm{margin-top:8px}</style>
 <script>(function(){var m=document.getElementById('paym');if(!m)return;var f=function(){var o=!m.hidden;document.documentElement.classList.toggle('lock',o);document.body.classList.toggle('lock',o)};new MutationObserver(f).observe(m,{attributes:true,attributeFilter:['hidden']});f()})();</script>
 </body></html>
