@@ -87,6 +87,7 @@ td select{width:auto;margin:0;padding:6px 10px}
       <button type="button" data-tab="orders">Orders</button>
       <button type="button" data-tab="products">Products</button>
       <button type="button" data-tab="library">Library</button>
+      <button type="button" data-tab="payments">bKash Payments</button>
       <button type="button" data-tab="settings">Settings</button>
     </nav>
 
@@ -178,6 +179,10 @@ td select{width:auto;margin:0;padding:6px 10px}
         <p class="note">You are signed in as <b id="set-email" style="color:var(--tx)"></b>.</p>
       </div>
     </section>
+
+    <section id="tab-payments" hidden>
+      <iframe id="mpFrame" title="Manual bKash Payments" style="width:100%;height:calc(100vh - 150px);border:0;border-radius:12px;background:#fff"></iframe>
+    </section>
   </div>
 </div>
 
@@ -254,7 +259,8 @@ $("logoutBtn").addEventListener("click",()=>auth.signOut());
 $("tabs").addEventListener("click",e=>{
   const b=e.target.closest("[data-tab]");if(!b)return;
   document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
-  ["dashboard","orders","products","library","settings"].forEach(t=>{$("tab-"+t).hidden=t!==b.dataset.tab});
+  ["dashboard","orders","products","library","settings","payments"].forEach(t=>{$("tab-"+t).hidden=t!==b.dataset.tab});
+  if(b.dataset.tab==="payments"){const f=$("mpFrame");if(f&&!f.getAttribute("src"))f.src="/admin-manual-payments.html";}
 });
 
 /* ---------- Dashboard ---------- */
