@@ -992,4 +992,6 @@ FBDB.collection("products").orderBy("ord").get().then(snap=>{if(snap.empty)retur
 FBDB.collection("settings").doc("store").get().then(doc=>{if(doc.exists){const ng=(doc.data()||{}).nagad_unused;if(ng){NAGAD=String(ng);const pn=document.getElementById("paynum");if(pn)pn.textContent=NAGAD;if((location.hash||"")==="#checkout")try{render()}catch(e){}}}}).catch(()=>{});
 }
 </script><script src="ts-tracker.js" defer></script>
+<style>html.lock,body.lock{overflow:hidden!important}.mov{overscroll-behavior:contain}</style>
+<script>(function(){var m=document.getElementById('paym');if(!m)return;var f=function(){var o=!m.hidden;document.documentElement.classList.toggle('lock',o);document.body.classList.toggle('lock',o)};new MutationObserver(f).observe(m,{attributes:true,attributeFilter:['hidden']});f()})();</script>
 </body></html>
