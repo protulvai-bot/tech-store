@@ -450,7 +450,7 @@ if(d.rl)document.getElementById("rail").scrollBy({left:Number(d.rl)*290,behavior
 if(d.payx!==undefined)payClose();
 if(d.bundle){const k=K.find(x=>x.s===d.bundle);if(!k)return;k.ids.forEach(i=>{if(!cart.includes(i))cart.push(i)});bump();k.ids.forEach(i=>document.querySelectorAll(`[data-add="${i}"]`).forEach(b=>b.textContent="In Cart ✓"));t.textContent="Added ✓";live(k.n+" added to cart")}
 if(d.buy){const i=num(d.buy);if(i===null)return;const p=gp(i);if(p&&p.p>0&&p.lk){payOpen(p)}else if(p&&p.lk){window.open(p.lk,"_blank","noopener");live(p.n+": opening the product link in a new tab")}else if(p){if(!cart.includes(i))cart.push(i);bump();location.hash="checkout"}}
-if(d.add){const i=num(d.add);if(i===null)return;const had=cart.includes(i);if(!had)cart.push(i);bump();document.querySelectorAll(`[data-add="${i}"]`).forEach(b=>b.textContent="In Cart ✓");live(gp(i).n+(had?" is already in your cart":" added to cart"))}
+if(d.add){const i=num(d.add);if(i===null)return;const had=cart.includes(i);if(!had){cart.push(i);try{track("cart",gp(i).n)}catch(x){}}bump();document.querySelectorAll(`[data-add="${i}"]`).forEach(b=>b.textContent="In Cart ✓");live(gp(i).n+(had?" is already in your cart":" added to cart"))}
 if(d.rm!==undefined){const i=num(d.rm);if(i===null)return;cart=cart.filter(x=>x!==i);bump();render();live(gp(i).n+" removed from cart")}
 if(d.fc!==undefined){Q.c=C.some(c=>c.s===d.fc)?d.fc:"";Q.n=8;rl()}
 if(d.clear){Q={q:"",c:"",pm:"",min:"",max:"",s:"new",n:8};render();return}
@@ -636,4 +636,5 @@ if(FBDB){
 FBDB.collection("products").orderBy("ord").get().then(snap=>{if(snap.empty)return;const rows=[];snap.forEach(doc=>{const d=doc.data(),ord=typeof d.ord==="number"?d.ord:rows.length;rows.push({i:ord+1,n:d.name||"",c:cat(d.cat)?d.cat:"ebooks",d:d.desc||"",p:d.price||0,o:d.old||0,t:d.date||"",f:d.flag||0,sales:0,fmt:d.format||"",compat:d.device||"",inc:Array.isArray(d.includes)?d.includes:[],ft:Array.isArray(d.learn)?d.learn:[],lang:d.lang||"",lk:d.lk||"",img:d.img||"",sz:null,ver:null,lic:null,upd:null})});if(rows.length){S=rows;try{render()}catch(e){}}}).catch(()=>{});
 FBDB.collection("settings").doc("store").get().then(doc=>{if(doc.exists){const ng=(doc.data()||{}).nagad_unused;if(ng){NAGAD=String(ng);const pn=document.getElementById("paynum");if(pn)pn.textContent=NAGAD;if((location.hash||"")==="#checkout")try{render()}catch(e){}}}}).catch(()=>{});
 }
-</script></body></html>
+</script><script src="ts-tracker.js" defer></script>
+</body></html>
