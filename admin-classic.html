@@ -125,8 +125,8 @@ body.embed header.top,body.embed nav.tabs{display:none}
     <section id="tab-products" hidden>
       <div class="panel" id="seedPanel" hidden>
         <h2>No products in the database yet</h2>
-        <p class="note">The store is currently running from its built-in list. Load the 32 store products into the database to manage them here — the storefront will then read products from the database.</p>
-        <button class="btn l" id="seedBtn" type="button">Load the 32 store products into the database</button>
+        <p class="note">The store is currently running from its built-in list. Load the 33 store products into the database to manage them here — the storefront will then read products from the database.</p>
+        <button class="btn l" id="seedBtn" type="button">Load the 33 store products into the database</button>
         <p class="ok" id="seedMsg" hidden></p>
       </div>
       <div class="panel">
@@ -219,7 +219,6 @@ const SEED=[
 ["Website Template Pack — 3 HTML Templates","templates","Three complete single-file HTML website templates plus a customising guide.",599,0,"2026-12-04",0,"HTML files + guide PDF","Any phone, tablet or computer",["3 single-file HTML templates","15-page customising guide (PDF)","Portfolio, agency and shop layouts","Free publishing steps for Vercel and Netlify"],["Mobile-responsive designs","Edit name, text, images and links","No build tools needed","Navy and glowing-blue styling"],"English","https://prothoy.gumroad.com","","https://drive.google.com/file/d/1QEolHNTVTYMuu11yxnjlOlDluAF1SyJ5/view"],
 ["Small Business Toolkit","templates","Invoice, quotation, price list and order templates for Bangladeshi small businesses.",399,0,"2026-12-04",0,"PDF, 10 pages","Any phone, tablet or computer",["10-page PDF toolkit","6 fill-in business templates","Field-by-field usage guide","bKash, Nagad and bank payment blocks"],["Invoice and quotation templates","Price list and client order sheet","Delivery tracker with COD column","Monthly income and expense sheet"],"Bangla + English","https://prothoy.gumroad.com","","https://drive.google.com/file/d/1dlF99EWlEM8nNXTKaj2ebbP_wSqC6LPG/view"],
 ["Budget Planner Pack","templates","Budget, savings, loan and expense sheets with a Bangla and English guide.",299,0,"2026-12-04",0,"PDF, 17 pages","Any phone, tablet or computer",["17-page PDF planner pack","5 money worksheets","Worked examples with real numbers","Monthly review checklist"],["Monthly budget sheet","Savings goal and loan trackers","Daily expense log","Seller price-calculation sheet"],"Bangla + English","https://prothoy.gumroad.com","","https://drive.google.com/file/d/10HYbfmr7UZH6zTxAG_3xTBHJ_oqExjXu/view"],
-["Thumbnail Template Pack","designs","15 thumbnail layout recipes with sizes, colour combos and headline formulas.",499,0,"2026-12-04",0,"PDF + 5 sample thumbnails","Any phone, tablet or computer",["16-page PDF recipe book","15 thumbnail layout recipes","5 ready sample thumbnails (PNG)","Quick-pick table and 10-second test"],["Sizes for 1280x720 and 1080x1920","Colour combos in the Tech Store palette","Banglish and English headline formulas","Do and don't list per recipe"],"Banglish","https://prothoy.gumroad.com","","https://drive.google.com/file/d/1QCmYcvNp4lPgeFSAIDZMOpS96vu0ATqR/view"],
 ["AI Design Resource Pack — 12 Images","designs","12 premium navy-and-blue AI design images for posters and thumbnails.",399,0,"2026-12-04",0,"PNG images + guide","Any phone, tablet or computer",["12 AI design images (PNG)","Short usage guide (PDF)","Navy and glowing-blue themes","Robot, astronaut, rocket and more"],["Poster and thumbnail backgrounds","Presentation-ready artwork","No text baked into the images","Use notes included"],"English","https://prothoy.gumroad.com","","https://drive.google.com/file/d/1hDR-MEWNCf3Td86OMJ3tLqnXl4jv_-em/view"],
 ["AI Stock Photo Pack Vol. 1 — 12 Photos","designs","12 photorealistic AI stock photos for business and creator content.",399,0,"2026-12-04",0,"PNG images + guide","Any phone, tablet or computer",["12 AI stock photos (PNG)","Guide with keywords per photo","Business and creator scenes","Suggested uses for every photo"],["Meetings, freelancing and delivery","Online shopping and teaching","Small shop and support scenes","No logos or text in images"],"English","https://prothoy.gumroad.com","","https://drive.google.com/file/d/14cz-EBWh7p30PV8g3FpjyCD3ZI31GVJd/view"],
 ["Print Design — AI IS MY TEAM (T-shirt)","designs","A glowing blue robot T-shirt design reading AI IS MY TEAM, on a transparent background.",499,0,"2026-12-04",0,"Transparent PNG","Any phone, tablet or computer",["Transparent PNG design file","1600x1600 resolution","Ready for print-on-demand upload","Robot artwork with bold lettering"],["Transparent background","Works on dark and light shirts","Premium glowing-blue style","Designed for creators"],"English","https://prothoy.gumroad.com","","https://drive.google.com/file/d/1_lut_HeYj1OqJnynt5kTJ03UDtFxrxd0/view"],
@@ -301,7 +300,7 @@ function loadOrders(){
     $("o-body").innerHTML=snap.docs.map(doc=>{
       const d=doc.data();
       const opts=STATUSES.map(s=>`<option value="${s}"${s===d.status?" selected":""}>${s}</option>`).join("");
-      return `<tr data-id="${doc.id}"><td>${esc(fmtTs(d.ts))}</td><td>${esc(d.name)}</td><td>${esc(d.phone)}</td><td>${esc(d.product)}</td><td>${esc(taka(d.price))}</td><td>${esc(d.trx)}</td><td>${esc(d.method)}</td><td><select data-status="${doc.id}">${opts}</select></td><td><button type="button" class="btn danger sm" data-del-order="${doc.id}">Delete</button></td></tr>`;
+      return `<tr data-id="${doc.id}"><td>${esc(fmtTs(d.ts))}</td><td>${esc(d.name)}</td><td>${esc(d.phone)}</td><td>${esc(d.product)}</td><td>${esc(taka(d.price))}</td><td>${esc(d.trx)}</td><td>${esc(d.method)}</td><td><select data-status="${doc.id}">${opts}</select></td></tr>`;
     }).join("");
   }).catch(err=>{$("o-body").innerHTML='<tr><td colspan="9" class="note">Could not load orders: '+esc(err.message)+"</td></tr>"});
 }
@@ -335,9 +334,9 @@ $("seedBtn").addEventListener("click",()=>{
     batch.set(db.collection("products").doc(),{name:r[0],cat:r[1],desc:r[2],price:r[3],old:r[4],date:r[5],flag:r[6],format:r[7],device:r[8],includes:r[9],learn:r[10],lang:r[11],lk:r[12],img:r[13]||"",pv:r[14]||"",ord:k});
   });
   batch.commit().then(()=>{
-    $("seedMsg").hidden=false;$("seedMsg").textContent="Done — 32 products loaded into the database.";
+    $("seedMsg").hidden=false;$("seedMsg").textContent="Done — 33 products loaded into the database.";
     btn.textContent="Loaded";loadProducts();
-  }).catch(err=>{btn.disabled=false;btn.textContent="Load the 32 store products into the database";alert("Seeding failed: "+err.message)});
+  }).catch(err=>{btn.disabled=false;btn.textContent="Load the 33 store products into the database";alert("Seeding failed: "+err.message)});
 });
 const pfCat=$("pf-cat");
 pfCat.innerHTML=CATS.map(([s,n])=>`<option value="${s}">${n}</option>`).join("");
