@@ -599,7 +599,8 @@ const rl=()=>{const bad=Q.pm?"":prng().bad,pe=document.getElementById("pe");if(p
 let spK=0,spN=0,spPop=false;const SP={};
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 try{if(history.state&&typeof history.state.k==="number"){spK=history.state.k;spN=spK}else history.replaceState({k:0},"",location.href)}catch(e){}
-const goY=y=>{scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y));setTimeout(()=>scrollTo(0,y),120);setTimeout(()=>scrollTo(0,y),320)};
+let goT=null;const goY=y=>{scrollTo(0,y);clearInterval(goT);const t0=Date.now();goT=setInterval(()=>{scrollTo(0,y);if(Date.now()-t0>1400)clearInterval(goT)},90)};
+addEventListener("wheel",()=>clearInterval(goT),{passive:true});addEventListener("touchstart",()=>clearInterval(goT),{passive:true});
 addEventListener("popstate",e=>{spPop=true;if(e.state&&typeof e.state.k==="number")spK=e.state.k});
 addEventListener("scroll",()=>{SP[spK]=window.scrollY},{passive:true});
 addEventListener("hashchange",()=>{render();if(["#categories","#featured","#bundles"].includes(location.hash))return;if(spPop){spPop=false;goY(SP[spK]||0)}else{spK=++spN;try{history.replaceState({k:spK},"",location.href)}catch(e){}goY(0)}});
