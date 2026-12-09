@@ -1013,7 +1013,7 @@ acBoot();
 const bkCompress=f=>new Promise((res,rej)=>{const raw=()=>{const r=new FileReader();r.onload=()=>{const d=String(r.result||"");d.length<850000&&d.indexOf("data:image/")===0?res(d):rej({bkImg:1})};r.onerror=()=>rej({bkImg:1});r.readAsDataURL(f)};const fail=()=>raw(),u=URL.createObjectURL(f),im=new Image();im.onerror=fail;im.onload=()=>{try{const w=im.naturalWidth,h=im.naturalHeight;let sc=Math.min(1,2000/Math.max(w,h)),q=.78,out="";for(let i=0;i<8;i++){const cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(w*sc));cv.height=Math.max(1,Math.round(h*sc));const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);out=cv.toDataURL("image/jpeg",q);if(out.length<700000)break;sc*=.8;q=Math.max(.55,q-.05)}URL.revokeObjectURL(u);out.length<850000&&out.indexOf("data:image/jpeg;base64,")===0?res(out):fail()}catch(e){fail()}};im.src=u});
 const bkInd=n=>{const e=bkEl("bk-ind");if(e)e.outerHTML=bkIndic(n)};
 const bkShowPrev=()=>{const pv=bkEl("bk-prev");if(pv&&bkFile&&!pv.firstChild){pv.innerHTML=`<img src="${URL.createObjectURL(bkFile)}" alt="Selected payment screenshot preview"><p style="margin:8px 0 0"><button type="button" class="btn o sm" data-bkrm="1">Remove / replace</button></p>`;const im=pv.querySelector("img");if(im)im.onerror=()=>{im.style.display="none";im.insertAdjacentHTML("afterend","<p style=\"margin:0\">Attached: "+esc(bkFile.name)+"</p>")}}};
-const _render=render;render=function(){const r=_render.apply(this,arguments);try{bkShowPrev()}catch(e){}try{qoOwned()}catch(e){}return r};
+const _render=render;const bkPrefill=()=>{const u=FBAUTH&&FBAUTH.currentUser;if(!u)return;const em=bkEl("bk-email"),nm=bkEl("bk-name");if(em&&!em.value&&u.email)em.value=u.email;if(nm&&!nm.value){if(u.displayName)nm.value=u.displayName;else if(FBDB)FBDB.collection("profiles").doc(u.uid).get().then(d=>{const n=d.exists&&(d.data()||{}).name,n2=bkEl("bk-name");if(n&&n2&&!n2.value)n2.value=n}).catch(()=>{})}}; render=function(){const r=_render.apply(this,arguments);try{bkShowPrev()}catch(e){}try{qoOwned()}catch(e){}try{bkPrefill()}catch(e){}return r};
 document.addEventListener("input",e=>{const t=e.target;if(t&&t.id&&t.id.indexOf("bk-")===0&&t.type!=="file"){BKDRAFT[t.id.slice(3)]=t.value;try{sessionStorage.setItem("ts_bkd",JSON.stringify(BKDRAFT))}catch(x){}}});
 const go=h=>{if(location.hash==="#"+h)render();else location.hash=h};
 const fbVal=id=>{const el=document.getElementById(id);return el?el.value.trim():""};
@@ -1097,7 +1097,7 @@ footer{padding:40px 0 0;margin-top:48px}
 
 .btn.qo.ownd{background:#E8F7EE;color:#15803d;border:1px solid #86d3a3}
 
-.bklogo{height:22px;width:auto;vertical-align:middle;margin-left:6px}
+.bklogo{height:34px;width:auto;vertical-align:middle;margin-left:6px}
 
 .trow{font-size:14.5px;font-weight:600;align-items:flex-start;gap:14px;padding:8px 0;border-bottom:1px dashed var(--bd)}
 .trow span:first-child{flex:1;min-width:0;line-height:1.35}
