@@ -548,7 +548,7 @@ const revS=()=>sx("reviews","Verified Customer Reviews","Only buyers can review.
 const nlS=()=>`<section class="sec" id="newsletter" style="padding-top:0"><div class="nl"><h2>Get new releases first</h2><p>Join the list for new products and offers.</p><form class="nlf" id="nlf" novalidate><label class="sr" for="nle">Email address</label><input id="nle" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" type="submit">Subscribe</button></form><p class="nlm" id="nlm" role="status"></p></div></section>`;
 const offV=()=>{const l=by(dl,(a,b)=>disc(b.p,b.o)-disc(a.p,a.o));return `<div class="w sec" style="padding-top:40px"><h1 class="t">Special Offers</h1>${smp}<p class="rc">${l.length} products with a listed original price.</p><div class="grid">${l.map(card).join("")}</div></div>`};
 const home=()=>{const nw=by(S,(a,b)=>b.t.localeCompare(a.t)).slice(0,4),bs=by(S.filter(p=>p.sales>0),(a,b)=>b.sales-a.sales).slice(0,4);return `<div class="w hero"><div class="hc"><span class="lab">✦ DIGITAL PRODUCTS MARKETPLACE</span><h1><span class="g">Digital Products.</span> <span>Smarter Possibilities.</span></h1><p>Discover premium ebooks, AI prompts, templates and creative tools.</p></div>
-<div class="stage"><img src="assets/hero.jpg" alt="Tech Store digital products"></div></div>
+<div class="stage" aria-hidden="true">${hv()}</div></div>
 ${promos()}
 <section class="sec" id="featured"><div class="w">${smp}${sh("Featured Products","Discover carefully selected digital products made to help you do more.",["#products","View All Products →"])}<div class="grid">${S.filter(p=>p.f).slice(0,4).map(card).join("")}</div></div></section>
 ${topS()}
