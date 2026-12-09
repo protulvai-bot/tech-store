@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EDIT: your page title -->
+<title>[YOUR SHOP NAME] — [WHAT YOU SELL]</title>
+<meta name="description" content="[ONE-LINE DESCRIPTION OF YOUR SHOP]">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* EDIT: COLOURS — change these values to re-brand */
+  :root{
+    --navy:#011C51; --navy-2:#0a2f73; --blue:#38B6FF; --blue-dark:#0b6cb4;
+    --light:#f2f8fd; --text:#1c2733; --muted:#5a6b84; --radius:16px;
+    --shadow:0 10px 30px rgba(1,28,81,.12); --green:#128c4a; --red:#d92d20;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--text);line-height:1.6;background:#fff}
+  h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--navy);line-height:1.25}
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%;display:block}
+  .container{width:min(1120px,92%);margin:0 auto}
+  .section{padding:76px 0}
+  .section.alt{background:var(--light)}
+  .kicker{color:var(--blue-dark);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;font-size:.78rem;margin-bottom:10px}
+  .section-title{font-size:2rem;margin-bottom:12px}
+  .section-sub{color:var(--muted);max-width:640px;margin-bottom:36px}
+  .btn{display:inline-block;padding:12px 26px;border-radius:999px;font-weight:600;transition:.25s;border:2px solid transparent;cursor:pointer;text-align:center}
+  .btn-primary{background:var(--blue);color:var(--navy)}
+  .btn-primary:hover{background:var(--navy);color:#fff}
+  .btn-wa{background:var(--green);color:#fff;width:100%}
+  .btn-wa:hover{background:#0d6e3a}
+  .btn-white{background:#fff;color:var(--navy)}
+  .btn-white:hover{background:var(--blue)}
+
+  /* Top bar */
+  .topbar{background:var(--blue);color:var(--navy);text-align:center;font-size:.88rem;font-weight:600;padding:8px 4%}
+  /* Header / nav with cart style */
+  header{position:sticky;top:0;z-index:100;background:rgba(1,28,81,.97)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:15px 0;gap:16px}
+  .logo{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.35rem;color:#fff;white-space:nowrap}
+  .logo span{color:var(--blue)}
+  .search{flex:1;max-width:420px;display:flex}
+  .search input{flex:1;padding:10px 16px;border:none;border-radius:999px 0 0 999px;font-size:.92rem;outline:none}
+  .search button{padding:10px 18px;border:none;background:var(--blue);color:var(--navy);font-weight:700;border-radius:0 999px 999px 0;cursor:pointer}
+  .nav-actions{display:flex;gap:18px;align-items:center;color:#dbeafe;font-size:.9rem;font-weight:500;white-space:nowrap}
+  .cart{position:relative;background:rgba(255,255,255,.1);padding:9px 16px;border-radius:999px;color:#fff}
+  .cart-count{position:absolute;top:-7px;right:-4px;background:var(--red);color:#fff;font-size:.7rem;font-weight:800;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .nav-links{display:flex;gap:26px;list-style:none;padding:0 0 14px}
+  .nav-links a{color:#dbeafe;font-weight:500;font-size:.93rem}
+  .nav-links a:hover{color:var(--blue)}
+
+  /* Hero banner */
+  .hero{background:linear-gradient(135deg,var(--navy),var(--navy-2) 60%,#123f8f);color:#fff;padding:80px 0;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(56,182,255,.35),transparent 65%);top:-180px;right:-100px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;position:relative;z-index:1}
+  .hero h1{color:#fff;font-size:2.6rem;margin-bottom:14px}
+  .hero h1 span{color:var(--blue)}
+  .hero p{color:#dbeafe;max-width:500px;margin-bottom:28px}
+  .offer-badge{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:.85rem;padding:6px 16px;border-radius:99px;margin-bottom:18px}
+  .hero-img{background:rgba(255,255,255,.08);border:1px solid rgba(56,182,255,.4);border-radius:var(--radius);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#cfe8ff}
+  .hero-img img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius)}
+  .hero-points{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap;font-size:.9rem;color:#cfe8ff}
+
+  /* Category chips */
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+  .chip{padding:9px 20px;border-radius:999px;border:2px solid #d5e3f0;background:#fff;font-weight:600;font-size:.9rem;color:var(--navy);cursor:pointer;transition:.2s}
+  .chip:hover,.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+  /* Product grid */
+  .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .product-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.25s}
+  .product-card:hover{transform:translateY(-5px)}
+  .product-img{height:180px;background:linear-gradient(135deg,var(--light),#dbeafe);display:flex;align-items:center;justify-content:center;color:var(--navy);font-family:'Poppins',sans-serif;font-weight:700;text-align:center;padding:14px;position:relative}
+  .product-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+  .discount{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:99px;z-index:1}
+  .product-body{padding:18px;display:flex;flex-direction:column;flex:1}
+  .product-cat{font-size:.75rem;color:var(--blue-dark);font-weight:700;text-transform:uppercase;letter-spacing:1px}
+  .product-body h3{font-size:1rem;margin:6px 0}
+  .product-body p{color:var(--muted);font-size:.88rem;margin-bottom:12px;flex:1}
+  .price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+  .price{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.25rem;color:var(--navy)}
+  .old-price{color:var(--muted);text-decoration:line-through;font-size:.9rem}
+  .stock{font-size:.8rem;color:var(--green);font-weight:600;margin-bottom:10px}
+
+  /* Why buy */
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .why-card{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);text-align:center}
+  .why-card .icon{font-size:2rem;margin-bottom:12px}
+  .why-card h3{font-size:1rem;margin-bottom:8px}
+  .why-card p{color:var(--muted);font-size:.9rem}
+
+  /* Delivery info */
+  .delivery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .delivery-card{background:var(--navy);color:#dbeafe;border-radius:var(--radius);padding:28px}
+  .delivery-card h3{color:#fff;font-size:1.05rem;margin-bottom:10px}
+  .delivery-card p,.delivery-card li{font-size:.92rem;color:#bcd7f5}
+  .delivery-card ul{list-style:none}
+  .delivery-card li{padding:4px 0}
+  .delivery-card li::before{content:"• ";color:var(--blue)}
+
+  /* Footer */
+  .cta{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;text-align:center}
+  .cta h2{color:#fff;font-size:1.9rem;margin-bottom:12px}
+  .cta p{color:#cfe8ff;max-width:540px;margin:0 auto 28px}
+  footer{background:#010f2e;color:#8fb3d9;padding:36px 0 28px;font-size:.9rem}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;margin-bottom:24px}
+  footer h4{color:#fff;margin-bottom:12px;font-size:1rem}
+  footer ul{list-style:none}
+  footer li{padding:3px 0}
+  footer a:hover{color:var(--blue)}
+  .footer-bottom{border-top:1px solid rgba(143,179,217,.2);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .pay-note{font-size:.85rem;color:#9fc6e8}
+
+  @media(max-width:900px){
+    .products-grid{grid-template-columns:1fr 1fr}
+    .why-grid{grid-template-columns:1fr 1fr}
+    .delivery-grid{grid-template-columns:1fr}
+    .hero-grid{grid-template-columns:1fr}
+    .hero h1{font-size:2.1rem}
+    .search{display:none}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:560px){
+    .products-grid,.why-grid,.footer-grid{grid-template-columns:1fr}
+    .nav-links{gap:16px;overflow-x:auto}
+    .section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- EDIT: announcement bar text -->
+<div class="topbar">[FREE DELIVERY INSIDE DHAKA ON ORDERS OVER ৳1,000 — EDIT THIS OFFER]</div>
+
+<!-- ================= HEADER / NAV ================= -->
+<header>
+  <div class="container">
+    <div class="nav">
+      <!-- EDIT: your shop name -->
+      <a class="logo" href="#">[YOUR<span>SHOP</span>]</a>
+      <!-- NOTE: This search box is visual only. To make it really search, you would need extra code — most small shops simply let customers browse or message on WhatsApp. -->
+      <form class="search" onsubmit="return false"><input type="text" placeholder="[Search products...]"><button type="submit">Search</button></form>
+      <div class="nav-actions">
+        <a href="#delivery">Delivery</a>
+        <!-- NOTE: This is a showcase template, not a full e-commerce system. The cart is a visual header only — orders are taken through the WhatsApp buttons on each product. -->
+        <a class="cart" href="#products">&#128722; Cart <span class="cart-count">0</span></a>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#products">All Products</a></li>
+      <li><a href="#products">New Arrivals</a></li>
+      <li><a href="#products">Best Sellers</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#delivery">Delivery Info</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ================= HERO BANNER ================= -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <!-- EDIT: offer badge, headline and text -->
+      <span class="offer-badge">[SEASON SALE — UP TO X% OFF]</span>
+      <h1>[YOUR SHOP HEADLINE] <span>[KEY BENEFIT]</span></h1>
+      <p>[1–2 SENTENCES: WHAT YOU SELL, WHO IT IS FOR, AND WHY BUYERS TRUST YOUR SHOP.]</p>
+      <a class="btn btn-primary" href="#products">Shop Now</a>
+      <div class="hero-points">
+        <span>&#10003; [Cash on Delivery]</span>
+        <span>&#10003; [Easy Return]</span>
+        <span>&#10003; [Fast Delivery]</span>
+      </div>
+    </div>
+    <div class="hero-img">
+      <!-- EDIT: replace with <img src="banner.jpg" alt="[YOUR SHOP NAME]"> -->
+      <p>[YOUR BANNER IMAGE HERE]<br><br>Replace this box with an &lt;img&gt; tag.<br>See the guide for steps.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section class="section" id="products">
+  <div class="container">
+    <p class="kicker">Our Products</p>
+    <h2 class="section-title">Featured Products</h2>
+    <p class="section-sub">[One line about your range. To change a category filter, edit the chips — note the chips are visual; link each chip to a section or page if you split products.]</p>
+
+    <!-- EDIT: category names -->
+    <div class="chips">
+      <button class="chip active">All</button>
+      <button class="chip">[Category 1]</button>
+      <button class="chip">[Category 2]</button>
+      <button class="chip">[Category 3]</button>
+      <button class="chip">[Category 4]</button>
+    </div>
+
+    <div class="products-grid">
+      <!-- EDIT: product 1 — copy a whole card to add more products. WhatsApp order link format: https://wa.me/8801XXXXXXXXX?text=I%20want%20to%20order%20[PRODUCT NAME] -->
+      <article class="product-card"><div class="product-img"><span class="discount">-[X]%</span>[PRODUCT 1 PHOTO]</div><div class="product-body"><span class="product-cat">[Category]</span><h3>[Product 1 Name]</h3><p>[Short description — size, material, colour options.]</p><p class="stock">In Stock</p><div class="price-row"><span class="price">৳[PRICE]</span><span class="old-price">৳[OLD PRICE]</span></div><a class="btn btn-wa" href="https://wa.me/[YOUR WHATSAPP NUMBER]?text=I%20want%20to%20order%20[PRODUCT 1 NAME]">Order via WhatsApp</a></div></article>
+      <!-- EDIT: product 2 -->
+      <article class="product-card"><div class="product-img">[PRODUCT 2 PHOTO]</div><div class="product-body"><span class="product-cat">[Category]</span><h3>[Product 2 Name]</h3><p>[Short description.]</p><p class="stock">In Stock</p><div class="price-row"><span class="price">৳[PRICE]</span></div><a class="btn btn-wa" href="https://wa.me/[YOUR WHATSAPP NUMBER]">Order via WhatsApp</a></div></article>
+      <!-- EDIT: product 3 -->
+      <article class="product-card"><div class="product-img">[PRODUCT 3 PHOTO]</div><div class="product-body"><span class="product-cat">[Category]</span><h3>[Product 3 Name]</h3><p>[Short description.]</p><p class="stock">In Stock</p><div class="price-row"><span class="price">৳[PRICE]</span></div><a class="btn btn-wa" href="https://wa.me/[YOUR WHATSAPP NUMBER]">Order via WhatsApp</a></div></article>
+      <!-- EDIT: product 4 -->
+      <article class="product-card"><div class="product-img"><span class="discount">-[X]%</span>[PRODUCT 4 PHOTO]</div><div class="product-body"><span class="product-cat">[Category]</span><h3>[Product 4 Name]</h3><p>[Short description.]</p><p class="stock">In Stock</p><div class="price-row"><span class="price">৳[PRICE]</span><span class="old-price">৳[OLD PRICE]</span></div><a class="btn btn-wa" href="https://wa.me/[YOUR WHATSAPP NUMBER]">Order via WhatsApp</a></div></article>
+      <!-- EDIT: product 5 -->
+      <article class="product-card"><div class="product-img">[PRODUCT 5 PHOTO]</div><div class="product-body"><span class="product-cat">[Category]</span><h3>[Product 5 Name]</h3><p>[Short description.]</p><p class="stock">In Stock</p><div class="price-row"><span class="price">৳[PRICE]</span></div><a class="btn btn-wa" href="https://wa.me/[YOUR WHATSAPP NUMBER]">Order via WhatsApp</a></div></article>
+      <!-- EDIT: product 6 -->
+      <article class="product-card"><div class="product-img">[PRODUCT 6 PHOTO]</div><div class="product-body"><span class="product-cat">[Category]</span><h3>[Product 6 Name]</h3><p>[Short description.]</p><p class="stock">Low Stock</p><div class="price-row"><span class="price">৳[PRICE]</span></div><a class="btn btn-wa" href="https://wa.me/[YOUR WHATSAPP NUMBER]">Order via WhatsApp</a></div></article>
+      <!-- EDIT: product 7 -->
+      <article class="product-card"><div class="product-img">[PRODUCT 7 PHOTO]</div><div class="product-body"><span class="product-cat">[Category]</span><h3>[Product 7 Name]</h3><p>[Short description.]</p><p class="stock">In Stock</p><div class="price-row"><span class="price">৳[PRICE]</span></div><a class="btn btn-wa" href="https://wa.me/[YOUR WHATSAPP NUMBER]">Order via WhatsApp</a></div></article>
+      <!-- EDIT: product 8 -->
+      <article class="product-card"><div class="product-img">[PRODUCT 8 PHOTO]</div><div class="product-body"><span class="product-cat">[Category]</span><h3>[Product 8 Name]</h3><p>[Short description.]</p><p class="stock">In Stock</p><div class="price-row"><span class="price">৳[PRICE]</span></div><a class="btn btn-wa" href="https://wa.me/[YOUR WHATSAPP NUMBER]">Order via WhatsApp</a></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY BUY FROM US ================= -->
+<section class="section alt" id="why">
+  <div class="container">
+    <p class="kicker">Why Buy From Us</p>
+    <h2 class="section-title">Shop With Confidence</h2>
+    <p class="section-sub">[Only keep promises you can actually keep.]</p>
+    <div class="why-grid">
+      <div class="why-card"><div class="icon">&#128230;</div><h3>[Checked Quality]</h3><p>[Every product is checked before dispatch.]</p></div>
+      <div class="why-card"><div class="icon">&#128176;</div><h3>[Cash on Delivery]</h3><p>[Pay when your product arrives at your door.]</p></div>
+      <div class="why-card"><div class="icon">&#128260;</div><h3>[Easy Replacement]</h3><p>[Damaged or wrong item? We replace it — state your exact policy.]</p></div>
+      <div class="why-card"><div class="icon">&#128172;</div><h3>[Friendly Support]</h3><p>[Message us on WhatsApp for any question, before or after ordering.]</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DELIVERY INFO ================= -->
+<section class="section" id="delivery">
+  <div class="container">
+    <p class="kicker">Delivery Info</p>
+    <h2 class="section-title">Delivery, Payment &amp; Returns</h2>
+    <p class="section-sub">[Edit every line to match your real delivery system.]</p>
+    <div class="delivery-grid">
+      <div class="delivery-card"><h3>Delivery Areas &amp; Time</h3><ul><li>Inside [CITY]: [1–2] days — charge ৳[XX]</li><li>Outside [CITY]: [2–4] days — charge ৳[XX]</li><li>[Any area you do NOT deliver to]</li></ul></div>
+      <div class="delivery-card"><h3>How To Order</h3><ul><li>Tap "Order via WhatsApp" on any product</li><li>Send your name, address and phone number</li><li>We confirm stock and total price</li><li>We dispatch and share delivery updates</li></ul></div>
+      <div class="delivery-card"><h3>Payment &amp; Returns</h3><ul><li>Cash on Delivery available</li><li>bKash / Nagad: [YOUR NUMBER]</li><li>Return window: [X] days</li><li>Return condition: [unused / with packaging]</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT CTA ================= -->
+<section class="section cta" id="contact">
+  <div class="container">
+    <p class="kicker" style="color:var(--blue)">Need Help Choosing?</p>
+    <h2>[Message Us — We Reply Fast]</h2>
+    <p>[Tell visitors your support hours and average reply time, honestly.]</p>
+    <a class="btn btn-primary" href="https://wa.me/[YOUR WHATSAPP NUMBER]">Chat on WhatsApp</a>
+    &nbsp;
+    <a class="btn btn-white" href="mailto:[YOUR EMAIL]">Email Us</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>[YOUR SHOP NAME]</h4>
+        <p>[2-line shop summary.]<br>[YOUR ADDRESS]<br>[YOUR PHONE] &middot; [YOUR EMAIL]<br><span class="pay-note">We accept: [Cash on Delivery / bKash / Nagad]</span></p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul><li><a href="#products">Products</a></li><li><a href="#why">Why Us</a></li><li><a href="#delivery">Delivery Info</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <!-- EDIT: your social links -->
+        <ul><li><a href="[FACEBOOK PAGE LINK]">Facebook</a></li><li><a href="[INSTAGRAM LINK]">Instagram</a></li><li><a href="[YOUTUBE LINK]">YouTube</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; [YEAR] [YOUR SHOP NAME]. All rights reserved.</span>
+      <span>Prices may change — confirmed at order time.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
