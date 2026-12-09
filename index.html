@@ -562,7 +562,7 @@ const home=()=>{const nw=by(S,(a,b)=>b.t.localeCompare(a.t)).slice(0,4),bs=by(S.
 <div class="stage" aria-hidden="true">${hv()}</div></div>
 ${promos()}
 <section class="sec" id="featured"><div class="w">${smp}${sh("Featured Products","Discover carefully selected digital products made to help you do more.",["#products","View All Products →"])}<div class="grid">${S.filter(p=>p.f).slice(0,4).map(card).join("")}</div></div></section>
-<section class="sec" id="categories" style="padding-top:0"><div class="w">${sh("Explore Categories","Eight collections, one marketplace.")}<div class="grid cg">${C.map((c,i)=>`<a href="#cat-${c.s}" class="cat${c.img?" hasimg":""}" style="background:linear-gradient(145deg,${c.f},${c.t})">${c.img?`<img class="bgim" src="${c.img}" alt="" loading="lazy">`:""}<span class="n">0${i+1}</span>${c.img?"":`<div class="ar"><svg viewBox="0 0 400 300" aria-hidden="true">${FG[c.s](S.find(p=>p.c===c.s)?.n)}</svg></div>`}<small>${S.filter(p=>p.c===c.s).length} products</small><h3>${c.en}</h3><p>${c.d}</p><b>Explore →</b></a>`).join("")}</div></div></section>
+
 <section class="sec" style="padding-top:0"><div class="w">${sh("New Arrivals","The newest products, sorted by listing date.")}<div class="grid">${nw.map(card).join("")}</div></div></section>
 ${bundS()}
 <section class="dark" aria-labelledby="ap"><h2 id="ap">WHY CHOOSE <span style="color:var(--li)">TECH STORE</span></h2><div class="cols">${W.map(f=>`<div><div class="ico">${ic(f[2])}</div><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join("")}</div></section>
