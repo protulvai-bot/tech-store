@@ -657,7 +657,7 @@ const rl=()=>{const bad=Q.pm?"":prng().bad,pe=document.getElementById("pe");if(p
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 let goT=null;const goY=y=>{const J=()=>{if(scrollY!==y)scrollTo({top:y,left:0,behavior:"instant"})};J();clearInterval(goT);const t0=Date.now();goT=setInterval(()=>{J();if(Date.now()-t0>1400)clearInterval(goT)},90)};
 addEventListener("wheel",()=>clearInterval(goT),{passive:true});addEventListener("touchstart",()=>clearInterval(goT),{passive:true});
-try{if(history.length<=1&&location.hash&&location.hash!=="#home"&&location.hash!=="#"){const dh=location.hash;history.replaceState(null,"","#home");history.pushState(null,"",dh)}}catch(x){}
+try{if(!sessionStorage.getItem("bkSeed")&&location.hash&&location.hash!=="#home"&&location.hash!=="#"){sessionStorage.setItem("bkSeed","1");const dh=location.hash;history.replaceState(null,"","#home");history.pushState(null,"",dh)}}catch(x){}
 let stk=[{h:location.hash,y:0}],six=0;
 const bnrIO=new IntersectionObserver(es=>{es.forEach(e=>{e.target.classList.toggle("off",!e.isIntersecting||document.hidden)})},{threshold:.02});setInterval(()=>{document.querySelectorAll(".bnr3").forEach(b=>{if(!b._w){b._w=1;bnrIO.observe(b)}b.classList.toggle("off",document.hidden)})},1500);
 addEventListener("scroll",()=>{if(stk[six])stk[six].y=window.scrollY},{passive:true});
