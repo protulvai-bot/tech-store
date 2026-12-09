@@ -176,7 +176,7 @@ body.embed header.top,body.embed nav.tabs{display:none}
     <section id="tab-settings" hidden>
       <div class="panel">
         <h2>Store settings</h2>
-        <label for="set-nagad">Nagad number (shown at checkout)</label>
+        <label for="set-nagad">bKash payment number (shown at checkout)</label>
         <input id="set-nagad" type="tel" style="max-width:320px">
         <div><button class="btn" id="set-save" type="button">Save settings</button> <span class="ok" id="set-msg" hidden></span></div>
       </div>
@@ -391,12 +391,12 @@ $("lib-search").addEventListener("input",renderLibrary);
 /* ---------- Settings ---------- */
 function loadSettings(){
   db.collection("settings").doc("store").get().then(doc=>{
-    if(doc.exists&&doc.data().nagad)$("set-nagad").value=doc.data().nagad;
+    if(doc.exists&&(doc.data().bkash||doc.data().nagad))$("set-nagad").value=doc.data().bkash||doc.data().nagad;
   }).catch(()=>{});
 }
 $("set-save").addEventListener("click",()=>{
   const v=$("set-nagad").value.trim();
-  db.collection("settings").doc("store").set({nagad:v},{merge:true}).then(()=>{
+  db.collection("settings").doc("store").set({bkash:v,nagad:v},{merge:true}).then(()=>{
     $("set-msg").hidden=false;$("set-msg").textContent=" Saved.";
     setTimeout(()=>{$("set-msg").hidden=true},2500);
   }).catch(err=>alert("Save failed: "+err.message));
