@@ -1026,7 +1026,23 @@ FBDB.collection("products").orderBy("ord").get().then(snap=>{if(snap.empty)retur
 FBDB.collection("settings").doc("store").get().then(doc=>{if(doc.exists){const dd=doc.data()||{},nb=dd.bkash||dd.nagad;if(nb){BKN=String(nb);NAGAD=BKN;const el=document.getElementById("bk-numtxt");if(el)el.textContent=BKN;const h=location.hash||"";if(h==="#pay-bkash-pay"||h==="#pay")try{render()}catch(e){}}}}).catch(()=>{});
 }
 </script><script src="ts-tracker.js" defer></script>
-<style>html.lock,body.lock{overflow:hidden!important}.mov{overscroll-behavior:contain}button{-webkit-tap-highlight-color:transparent}button:focus:not(:focus-visible){outline:none}.nl{padding:26px 18px;border-radius:20px}.nl h2{font-size:22px;margin-bottom:4px}.nl p{margin:0 auto 14px}.nlf input{height:44px}.nlm{margin-top:8px}</style>
+<style>html.lock,body.lock{overflow:hidden!important}.mov{overscroll-behavior:contain}button{-webkit-tap-highlight-color:transparent}button:focus:not(:focus-visible){outline:none}.nl{padding:26px 18px;border-radius:20px}.nl h2{font-size:22px;margin-bottom:4px}.nl p{margin:0 auto 14px}.nlf input{height:44px}.nlm{margin-top:8px}
+.pdv-info{padding:18px}
+.pdv-info h1{font-size:clamp(20px,2.4vw,26px);margin:0 0 8px}
+.pdv-tags{gap:6px;margin:0 0 10px}
+.pdv-tag{min-height:26px;padding:0 10px;font-size:11px}
+.pdv-sum{margin:0 0 14px;font-size:14px;line-height:1.55}
+.pdv-price .now{font-size:24px}
+.pdv-meta{gap:8px;margin-top:14px}
+.pdv-spec{padding:2px 12px}
+.pdv-buy{margin-top:16px;padding-top:16px}
+.pdv-note{margin:10px 0 0;font-size:12px}
+.pdv-gal{padding:10px}
+.pdv-sec{margin-top:10px}
+.pdv-sec summary{padding:13px 16px;font-size:15px}
+.bk-num{padding:8px 10px;flex-wrap:nowrap}
+.bk-num b{font-size:17px}
+</style>
 <script>(function(){var m=document.getElementById('paym');if(!m)return;var f=function(){var o=!m.hidden;document.documentElement.classList.toggle('lock',o);document.body.classList.toggle('lock',o)};new MutationObserver(f).observe(m,{attributes:true,attributeFilter:['hidden']});f()})();</script>
 <script>document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ftog]");if(!t)return;var p=document.getElementById("fpan");if(!p)return;var open=p.hidden;p.hidden=!open;t.setAttribute("aria-expanded",open?"true":"false");var c=t.querySelector("[data-fchev]");if(c)c.textContent=open?"▴":"▾"})</script>
 <script>document.addEventListener("focusin",function(e){if(!e.target||e.target.id!=="hq")return;var s=document.getElementById("sg");if(!s||e.target.value.trim())return;s.innerHTML=catSug();s.hidden=false;ovPush("sg");e.target.setAttribute("aria-expanded","true")})</script>
