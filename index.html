@@ -560,6 +560,7 @@ const nlS=()=>`<section class="sec" id="newsletter" style="padding-top:0"><div c
 const offV=()=>{const l=by(dl,(a,b)=>disc(b.p,b.o)-disc(a.p,a.o));return `<div class="w sec" style="padding-top:40px"><h1 class="t">Special Offers</h1>${smp}<p class="rc">${l.length} products with a listed original price.</p><div class="grid">${l.map(card).join("")}</div></div>`};
 const home=()=>{const nw=by(S,(a,b)=>b.t.localeCompare(a.t)).slice(0,4),bs=by(S.filter(p=>p.sales>0),(a,b)=>b.sales-a.sales).slice(0,4);return `<div class="w hero"><div class="hc"><span class="lab">✦ DIGITAL PRODUCTS MARKETPLACE</span><h1><span class="g">Digital Products.</span> <span>Smarter Possibilities.</span></h1><p>Discover premium ebooks, AI prompts, templates and creative tools.</p></div>
 <div class="stage" aria-hidden="true">${hv()}</div></div>
+<section class="sec" id="homeprods" style="padding-top:0"><div class="w"><div class="grid">${S.slice(0,12).map(card).join("")}</div><div style="text-align:center;margin-top:28px"><a class="btn l" href="#products" style="padding:14px 36px;font-size:16px">View All Products</a></div></div></section>
 ${promos()}
 <section class="sec" id="featured"><div class="w">${smp}${sh("Featured Products","Discover carefully selected digital products made to help you do more.",["#products","View All Products →"])}<div class="grid">${S.filter(p=>p.f).slice(0,4).map(card).join("")}</div></div></section>
 
