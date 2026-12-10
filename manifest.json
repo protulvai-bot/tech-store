@@ -1,0 +1,11 @@
+{
+  "name": "TECH STORE",
+  "short_name": "Tech Store",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0B5394",
+  "icons": [
+    { "src": "assets/logo.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}
