@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tech-store-sigma-sooty.vercel.app/sitemap.xml
+Sitemap: https://techstorebd.vercel.app/sitemap.xml
